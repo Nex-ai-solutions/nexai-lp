@@ -99,6 +99,9 @@
   <link rel="preconnect" href="https://cdn.tailwindcss.com"/>
   <link rel="preconnect" href="https://unpkg.com"/>
 
+  <!-- Favicon -->
+  <link rel="icon" href="assets/brand/favicon.svg" />
+
   <!-- ── Google Fonts ──────────────────────────────────────── -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&display=swap"/>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"/>
@@ -263,9 +266,42 @@
       outline: 2px solid #DF1F4F;
       outline-offset: 2px;
     }
+
+    /* Animated gradient text (subtle color grading aligned to brand) */
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-text-gradient {
+      background: linear-gradient(90deg, #FFFFFF 0%, #ffb2b8 30%, #DF1F4F 60%, #ffb2b8 100%);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite;
+    }
+
+    /* Smooth entrance for hero heading */
+    .hero-entrance { transition: transform 700ms cubic-bezier(.2,.9,.2,1), opacity 700ms ease; }
+
+    /* Marquee Logos Roll Animation */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-container {
+      display: flex;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+    .marquee-container:hover {
+      animation-play-state: paused;
+    }
   </style>
 
   <!-- ── Alpine.js (deferred) ──────────────────────────────── -->
+  <script defer src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 
@@ -366,8 +402,8 @@
         <span class="inline-block py-1 px-3 rounded-full bg-neon-crimson/10 text-neon-crimson font-body text-label-caps uppercase border border-neon-crimson/20 mb-6">
           Engineered for the Future
         </span>
-        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-gradient mb-6 max-w-4xl">
-          Building Future Innovators Through AI, Robotics &amp; Digital Solutions
+        <h1 x-data="{ visible: false }" x-intersect.once="visible = true" :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'" class="hero-entrance transform-gpu font-display text-display-lg-mobile md:text-display-lg mb-6 max-w-4xl">
+          <span class="animated-text-gradient">Building Future Innovators</span> Through AI, Robotics &amp; Digital Solutions
         </h1>
         <p class="font-body text-body-lg text-text-secondary max-w-2xl mx-auto md:mx-0 mb-10">
           Empowering institutions and enterprises with cutting-edge technology infrastructure, advanced robotics labs, and comprehensive educational STEM programs.
@@ -386,14 +422,15 @@
       </div>
 
       <!-- Hero Image (LCP — eager loaded, no lazy) -->
-      <div class="relative aspect-[3/3]">
+      <div class="relative aspect-[5/4] md:aspect-[4/5] flex items-center justify-center overflow-hidden isolate md:scale-[1.15]">
+
         <img src="assets/images/hero-mockup.webp"
-             alt="Futuristic AI neural core with crimson holographic data streams representing NEX.AI technology"
-             loading="eager"
-             fetchpriority="high"
-             decoding="async"
-             width="600" height="600"
-             class="w-full h-full object-contain transform-gpu transition-transform duration-500 hover:scale-105"/>
+        alt="Futuristic AI neural core with crimson holographic data streams representing NEX.AI technology"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        width="720" height="720"
+        class="relative z-10 w-full h-full object-cover object-center transform-gpu scale-[1.22] md:scale-[1.28] transition-transform duration-500 hover:scale-[1.32]"/>
       </div>
     </div>
   </section>
@@ -579,9 +616,9 @@
       </article>
 
       <!-- Astronomy Studies -->
-      <article class="glass-panel rounded-2xl overflow-hidden hover:border-neon-crimson/30 transition-colors duration-300 col-span-1 md:col-span-2 lg:col-span-1 flex flex-col md:flex-row lg:flex-col"
+      <article class="glass-panel rounded-2xl overflow-hidden hover:border-neon-crimson/30 transition-colors duration-300 col-span-1 md:col-span-2 lg:col-span-3 flex flex-col md:flex-row"
                id="card-astronomy">
-        <div class="relative overflow-hidden border-b md:border-b-0 md:border-r lg:border-r-0 lg:border-b border-white/10 shadow-lg shadow-[#DF1F4F]/5 w-full md:w-1/2 lg:w-full aspect-[16/9] md:aspect-auto lg:aspect-[4/3]">
+        <div class="relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10 shadow-lg shadow-[#DF1F4F]/5 w-full md:w-1/2 aspect-[16/9] md:aspect-auto">
           <img src="assets/images/astronomy-skywatching.webp"
                alt="NEX.AI students learning astronomy and engineering with a professional telescope under a clear night sky"
                loading="lazy"
@@ -589,7 +626,7 @@
                width="600" height="450"
                class="w-full h-full object-cover transform-gpu transition-transform duration-500 hover:scale-105"/>
         </div>
-        <div class="p-6 md:p-8 lg:p-6 flex flex-col justify-center flex-1">
+        <div class="p-6 md:p-8 flex flex-col justify-center flex-1">
           <div class="w-12 h-12 bg-neon-crimson/10 rounded-xl flex items-center justify-center mb-4 text-neon-crimson">
             <span class="material-symbols-outlined" aria-hidden="true">stars</span>
           </div>
@@ -710,6 +747,45 @@
   </section>
 
 
+  <!-- ═══ CLIENTS ROTATOR ═══════════════════════════════════ -->
+  <section class="py-12 border-y border-glass-border overflow-hidden bg-matte-obsidian/30" id="clients" data-animate="fade-up">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-6 text-center">
+      <h2 class="font-body text-xs font-semibold tracking-widest text-text-secondary uppercase">
+        Trusted by Forward-Thinking Institutions &amp; Enterprises
+      </h2>
+    </div>
+    
+    <div class="relative w-full flex items-center overflow-hidden [mask-image:_linear-gradient(to_right,_transparent_0%,_white_20%,_white_80%,_transparent_100%)]">
+      <div class="marquee-container flex items-center space-x-16 md:space-x-24" x-data x-init="$el.innerHTML += $el.innerHTML">
+        <!-- Logo 1 -->
+        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
+          <a href="https://p1xion.app" target="p1xion">
+            <img src="assets/clients/p1xion.svg" loading="lazy" decoding="async" width="170" height="50" alt="p1xion">
+          </a>
+        </div>
+        <!-- Logo 2 -->
+        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
+          <a href="https://learnedu.in" target="_blank">
+            <img src="assets/clients/learnedu.png" loading="lazy" decoding="async" width="140" height="50" alt="learnedu">
+          </a>
+        </div>
+        <!-- Logo 3 -->
+        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
+          <a href="">
+            <img src="assets/clients/nexholidays.png" loading="lazy" decoding="async" width="270" height="270" alt="skyroo">
+          </a>
+        </div>
+        <!-- Logo 4 -->
+        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
+          <a href="">
+            <img src="assets/clients/skyroo.png" loading="lazy" decoding="async" width="240" height="240" alt="client-delta">
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- ═══ CONTACT ZONE ══════════════════════════════════════ -->
   <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
            id="contact"
@@ -755,7 +831,7 @@
             <div>
               <h4 class="font-display font-bold text-white mb-1">Electronic Mail</h4>
               <p class="text-text-secondary text-sm">
-                <a href="mailto:info@thenex.ai" class="hover:text-neon-crimson transition-colors">info@thenex.ai</a>
+                <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info@thenex.ai&amp;su=enquiry&amp;body=im%20intrested%20in%20your%20work" target="_blank" class="hover:text-neon-crimson transition-colors">info@thenex.ai</a>
               </p>
             </div>
           </div>
@@ -812,15 +888,16 @@
                     var sv=s.options[s.selectedIndex]?s.options[s.selectedIndex].text:'';
                     var m=document.getElementById('field-message').value.trim();
                     if(!n||!e){alert('Please fill in at least your name and email.');return;}
-                    var text=encodeURIComponent(
-                      '*NEX.AI Solutions — New Inquiry Submission*\n\n'+
-                      '👤 *Name:* '+n+'\n'+
-                      '📞 *Phone:* '+(p||'Not provided')+'\n'+
-                      '✉️ *Email:* '+e+'\n'+
-                      '🛠️ *Service:* '+(sv&&sv!=='Select a service'?sv:'Not selected')+'\n\n'+
-                      '💬 *Message:* \n'+m
+                    var subject = encodeURIComponent('enquiry');
+                    var body = encodeURIComponent(
+                      'NEX.AI Solutions — New Inquiry Submission\n\n'+
+                      'Name: '+n+'\n'+
+                      'Phone: '+(p||'Not provided')+'\n'+
+                      'Email: '+e+'\n'+
+                      'Service: '+(sv&&sv!=='Select a service'?sv:'Not selected')+'\n\n'+
+                      'Message:\n'+m
                     );
-                    window.open('https://wa.me/919605900073?text='+text, '_blank');
+                    window.open('https://mail.google.com/mail/?view=cm&fs=1&to=info@thenex.ai&su='+subject+'&body='+body, '_blank');
                   })()"
                   class="w-full bg-neon-crimson text-white px-6 py-4 rounded-xl font-display font-bold mt-4 hover:bg-inverse-primary transform-gpu hover:scale-[0.98] transition-all duration-300 flex justify-center items-center gap-2 neon-glow-hover">
             Submit <span class="material-symbols-outlined text-sm" aria-hidden="true">send</span>
