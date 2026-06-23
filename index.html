@@ -10,9 +10,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 
   <!-- ── SEO & Meta ────────────────────────────────────────── -->
-  <title>NEX.AI SOLUTIONS LLP — Best Robotics Course & AI Automation in Kerala</title>
-  <meta name="description" content="NEX.AI SOLUTIONS LLP offers the best robotics course in Kerala, AI automation solutions, school robotics lab setup, STEM education programs, 1:1 online coding classes, astronomy studies, and enterprise B2B software development. Headquartered in Malappuram, Kerala — operating globally."/>
-  <meta name="keywords" content="best robotics course in Kerala, AI automation, school robotics lab setup, STEM education Kerala, online coding classes, astronomy course Kerala, B2B software development, robotics kits, NEX.AI Solutions, Malappuram"/>
+  <title>NEX.AI | Best Robotics AI Class &amp; B2B Automation</title>
+  <meta name="description" content="NEX.AI is the best robotics AI class in Malappuram, top school ERP solutions provider, best astronomy course in Kerala, and best B2B automation agency." />
+  <link rel="icon" href="https://www.thenex.ai/assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="https://www.thenex.ai/assets/brand/favicon.svg" />
+  
+  <meta name="keywords" content="best robotics ai class in malappuram, best b2b automation agency, best digital marketing agency, top school erp solutions provider, best astronomy course in kerala, school robotics lab setup, STEM education Kerala, online coding classes, NEX.AI Solutions, Malappuram"/>
   <meta name="author" content="NEX.AI SOLUTIONS LLP"/>
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
   <meta name="theme-color" content="#DF1F4F"/>
@@ -22,25 +25,25 @@
   <!-- ── Canonical URL ─────────────────────────────────────── -->
   <link rel="canonical" href="https://www.thenex.ai/"/>
 
-  <!-- ── Open Graph (Facebook / LinkedIn) ──────────────────── -->
+  <!-- ── Open Graph (Facebook / LinkedIn / WhatsApp) ───────── -->
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="NEX.AI SOLUTIONS LLP"/>
-  <meta property="og:title" content="NEX.AI | Future-Ready AI, Robotics &amp; Digital Solutions"/>
-  <meta property="og:description" content="Empowering schools, institutions, and businesses across Kerala with cutting-edge STEM programs, 1:1 online robotics classes, and custom software automation."/>
+  <meta property="og:title" content="NEX.AI | Best Robotics AI Class &amp; B2B Automation"/>
+  <meta property="og:description" content="Empowering Kerala with the best robotics classes, B2B automation, school ERP solutions, and digital marketing."/>
   <meta property="og:image" content="https://www.thenex.ai/assets/brand/og-preview.jpg"/>
   <meta property="og:image:type" content="image/jpeg"/>
   <meta property="og:image:width" content="1200"/>
   <meta property="og:image:height" content="630"/>
-  <meta property="og:image:alt" content="NEX.AI SOLUTIONS — AI, Robotics &amp; STEM Education Technology"/>
+  <meta property="og:image:alt" content="NEX.AI SOLUTIONS — Future-Ready AI, Robotics &amp; Digital Solutions"/>
   <meta property="og:url" content="https://www.thenex.ai/"/>
   <meta property="og:locale" content="en_IN"/>
 
   <!-- ── Twitter Card ──────────────────────────────────────── -->
   <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="NEX.AI | Future-Ready AI &amp; Robotics"/>
-  <meta name="twitter:description" content="Empowering schools and businesses across Kerala with industry-level STEM programs."/>
+  <meta name="twitter:title" content="NEX.AI | Best Robotics AI Class &amp; B2B Automation"/>
+  <meta name="twitter:description" content="Empowering Kerala with the best robotics classes, B2B automation, school ERP solutions, and digital marketing."/>
   <meta name="twitter:image" content="https://www.thenex.ai/assets/brand/og-preview.jpg"/>
-  <meta name="twitter:image:alt" content="NEX.AI SOLUTIONS — AI, Robotics &amp; STEM Education Technology"/>
+  <meta name="twitter:image:alt" content="NEX.AI SOLUTIONS — Future-Ready AI &amp; Robotics"/>
 
   <!-- ── Structured Data: JSON-LD (LocalBusiness) ──────────── -->
   <script type="application/ld+json">
@@ -93,14 +96,23 @@
   }
   </script>
 
+  <!-- ── Critical Above-the-Fold CSS (Inlined for FCP) ──── -->
+  <style id="critical-css">
+      /* Prevent layout shift during load */
+      body { background-color: #231F20; color: #FFFFFF; margin: 0; }
+      [x-cloak] { display: none !important; }
+      /* Hero section critical styles */
+      .font-display { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+      .font-body { font-family: "Inter", system-ui, sans-serif; }
+      /* Above-fold glassmorphism nav */
+      header { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    </style>
+
   <!-- ── Preconnect Hints ──────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preconnect" href="https://cdn.tailwindcss.com"/>
-  <link rel="preconnect" href="https://unpkg.com"/>
 
-  <!-- Favicon -->
-  <link rel="icon" href="assets/brand/favicon.svg" />
 
   <!-- ── Google Fonts ──────────────────────────────────────── -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&display=swap"/>
@@ -285,7 +297,7 @@
     /* Smooth entrance for hero heading */
     .hero-entrance { transition: transform 700ms cubic-bezier(.2,.9,.2,1), opacity 700ms ease; }
 
-    /* Marquee Logos Roll Animation */
+    /* Marquee Logos Roll Animation (Responsive) */
     @keyframes marquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -293,10 +305,39 @@
     .marquee-container {
       display: flex;
       width: max-content;
-      animation: marquee 25s linear infinite;
+      /* Faster on mobile for improved visibility */
+      animation: marquee 18s linear infinite;
+    }
+    @media (min-width: 768px) {
+      .marquee-container {
+        animation: marquee 25s linear infinite;
+      }
     }
     .marquee-container:hover {
       animation-play-state: paused;
+    }
+
+    /* Marquee Mask Gradient (Responsive) */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent 0%, white 20%, white 80%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, white 20%, white 80%, transparent 100%);
+    }
+    @media (max-width: 640px) {
+      .marquee-mask {
+        mask-image: linear-gradient(to right, transparent 0%, white 10%, white 90%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, white 10%, white 90%, transparent 100%);
+      }
+    }
+
+    /* Tab Progress Bar Animation */
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .tab-progress-bar {
+      height: 2px;
+      background: #DF1F4F;
+      animation: progressFill 6s linear forwards;
     }
   </style>
 
@@ -369,7 +410,7 @@
        x-transition:leave-start="opacity-100 translate-y-0"
        x-transition:leave-end="opacity-0 -translate-y-2"
        id="mobile-menu">
-    <a @click="mobileMenuOpen = false" href="#services" class="text-neon-crimson font-bold">Services</a>
+        <p class="leading-relaxed">Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=info@nex.ai&su=Enquiry&body=Hello%20NEX.AI%20Team%2C%20I%20am%20interested%20in%20your%20services.%22" class="text-neon-crimson hover:underline">info@nex.ai</a></p>
     <a @click="mobileMenuOpen = false" href="#about"    class="text-on-surface-variant">Robotics</a>
     <a @click="mobileMenuOpen = false" href="#mission"  class="text-on-surface-variant">Mission</a>
     <a @click="mobileMenuOpen = false" href="#contact"  class="text-on-surface-variant">Contact</a>
@@ -414,7 +455,7 @@
             Explore Programs <span class="material-symbols-outlined text-sm">arrow_forward</span>
           </a>
           <a href="#services" id="hero-cta-corporate"
-             onclick="setTimeout(function(){ document.getElementById('tab-b2b').click(); }, 500)"
+             onclick="setTimeout(function(){ var el = document.getElementById('services'); if(el && el.__x) { el.__x.$data.switchTab('b2b'); } else { document.getElementById('tab-b2b').click(); } }, 500)"
              class="glass-panel text-white px-8 py-3 rounded-frame font-body text-body-md hover:border-neon-crimson hover:scale-95 transform-gpu transition-all duration-300 flex items-center justify-center gap-2">
             Corporate Solutions <span class="material-symbols-outlined text-sm">business</span>
           </a>
@@ -496,7 +537,29 @@
   <!-- ═══ INTERACTIVE SERVICE TABS ═══════════════════════════ -->
   <section class="py-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
            id="services"
-           x-data="{ activeTab: 'edu' }"
+           x-data="{
+             activeTab: 'edu',
+             tabs: ['edu', 'b2b'],
+             interval: null,
+             locked: false,
+             progressKey: 0,
+             startRotation() {
+               if (this.interval) clearInterval(this.interval);
+               this.interval = setInterval(() => {
+                 if (this.locked) return;
+                 let idx = this.tabs.indexOf(this.activeTab);
+                 this.activeTab = this.tabs[(idx + 1) % this.tabs.length];
+                 this.progressKey++;
+               }, 6000);
+             },
+             switchTab(tab) {
+               this.locked = true;
+               this.activeTab = tab;
+               this.progressKey++;
+               if (this.interval) clearInterval(this.interval);
+             }
+           }"
+           x-init="startRotation()"
            data-animate="fade-up">
 
     <!-- Section Header -->
@@ -509,28 +572,48 @@
 
     <!-- Tab Buttons -->
     <div class="flex justify-center mb-8 gap-4" role="tablist" aria-label="Service categories">
-      <button role="tab"
-              :aria-selected="activeTab === 'edu'"
-              aria-controls="tab-panel-edu"
-              id="tab-edu"
-              @click="activeTab = 'edu'"
-              :class="activeTab === 'edu'
-                ? 'bg-neon-crimson text-white border-transparent shadow-[0_0_15px_rgba(223,31,79,0.3)]'
-                : 'bg-white/5 text-text-secondary border-white/10 hover:border-neon-crimson/50'"
-              class="px-6 py-3 rounded-frame border font-body text-label-caps uppercase transform-gpu transition-all duration-300 flex items-center gap-2">
-        <span class="material-symbols-outlined text-sm" aria-hidden="true">school</span> STEM Programs
-      </button>
-      <button role="tab"
-              :aria-selected="activeTab === 'b2b'"
-              aria-controls="tab-panel-b2b"
-              id="tab-b2b"
-              @click="activeTab = 'b2b'"
-              :class="activeTab === 'b2b'
-                ? 'bg-neon-crimson text-white border-transparent shadow-[0_0_15px_rgba(223,31,79,0.3)]'
-                : 'bg-white/5 text-text-secondary border-white/10 hover:border-neon-crimson/50'"
-              class="px-6 py-3 rounded-frame border font-body text-label-caps uppercase transform-gpu transition-all duration-300 flex items-center gap-2">
-        <span class="material-symbols-outlined text-sm" aria-hidden="true">memory</span> B2B Automation
-      </button>
+      <div class="flex flex-col items-center">
+        <button role="tab"
+                :aria-selected="activeTab === 'edu'"
+                aria-controls="tab-panel-edu"
+                id="tab-edu"
+                @click="switchTab('edu')"
+                :class="activeTab === 'edu'
+                  ? 'bg-neon-crimson text-white border-transparent shadow-[0_0_15px_rgba(223,31,79,0.3)]'
+                  : 'bg-white/5 text-text-secondary border-neon-crimson/30 hover:border-neon-crimson/50'"
+                class="px-6 py-3 rounded-frame border font-body text-label-caps uppercase transform-gpu transition-all duration-300 flex items-center gap-2 w-full">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">school</span> STEM Programs
+        </button>
+        <!-- Progress bar -->
+        <div class="w-full h-[2px] bg-white/5 mt-1 rounded-full overflow-hidden">
+          <div x-show="activeTab === 'edu' && !locked"
+               :key="'edu-' + progressKey"
+               class="tab-progress-bar rounded-full"></div>
+          <div x-show="activeTab === 'edu' && locked"
+               class="h-[2px] bg-neon-crimson w-full rounded-full"></div>
+        </div>
+      </div>
+      <div class="flex flex-col items-center">
+        <button role="tab"
+                :aria-selected="activeTab === 'b2b'"
+                aria-controls="tab-panel-b2b"
+                id="tab-b2b"
+                @click="switchTab('b2b')"
+                :class="activeTab === 'b2b'
+                  ? 'bg-neon-crimson text-white border-transparent shadow-[0_0_15px_rgba(223,31,79,0.3)]'
+                  : 'bg-white/5 text-text-secondary border-neon-crimson/30 hover:border-neon-crimson/50'"
+                class="px-6 py-3 rounded-frame border font-body text-label-caps uppercase transform-gpu transition-all duration-300 flex items-center gap-2 w-full">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">memory</span> B2B Automation
+        </button>
+        <!-- Progress bar -->
+        <div class="w-full h-[2px] bg-white/5 mt-1 rounded-full overflow-hidden">
+          <div x-show="activeTab === 'b2b' && !locked"
+               :key="'b2b-' + progressKey"
+               class="tab-progress-bar rounded-full"></div>
+          <div x-show="activeTab === 'b2b' && locked"
+               class="h-[2px] bg-neon-crimson w-full rounded-full"></div>
+        </div>
+      </div>
     </div>
 
     <!-- ── Tab Panel: STEM Programs ──────────────────────── -->
@@ -551,7 +634,7 @@
                id="card-online-classes">
         <div class="relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10 shadow-lg shadow-[#DF1F4F]/5 w-full md:w-1/2 aspect-[4/3] md:aspect-auto">
           <img src="assets/images/online-class.webp"
-               alt="Student engaged in a personalized 1-on-1 online coding and robotics class"
+               alt="Student engaged in a personalized 1-on-1 online coding and robotics class - best robotics ai class in malappuram"
                loading="lazy"
                decoding="async"
                width="600" height="450"
@@ -561,9 +644,9 @@
           <div class="w-12 h-12 bg-neon-crimson/10 rounded-xl flex items-center justify-center mb-4 text-neon-crimson">
             <span class="material-symbols-outlined" aria-hidden="true">cast_for_education</span>
           </div>
-          <h4 class="font-display font-bold text-white mb-2">1:1 Live Online Coding &amp; Robotics Classes</h4>
+          <h4 class="font-display font-bold text-white mb-2">1:1 Live Online Coding &amp; Robotics — Best Robotics AI Class in Malappuram</h4>
           <p class="text-sm text-text-secondary">
-            Hyper-personalized, individual mentorship tracks teaching kids advanced coding, AI, and robotics principles from the comfort of home via interactive digital classrooms.
+            Hyper-personalized, individual mentorship tracks teaching kids advanced coding, AI, and robotics principles from the comfort of home. Experience the best robotics ai class in malappuram.
           </p>
         </div>
       </article>
@@ -620,7 +703,7 @@
                id="card-astronomy">
         <div class="relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10 shadow-lg shadow-[#DF1F4F]/5 w-full md:w-1/2 aspect-[16/9] md:aspect-auto">
           <img src="assets/images/astronomy-skywatching.webp"
-               alt="NEX.AI students learning astronomy and engineering with a professional telescope under a clear night sky"
+               alt="NEX.AI students learning astronomy and engineering with a professional telescope - best astronomy course in kerala"
                loading="lazy"
                decoding="async"
                width="600" height="450"
@@ -630,9 +713,9 @@
           <div class="w-12 h-12 bg-neon-crimson/10 rounded-xl flex items-center justify-center mb-4 text-neon-crimson">
             <span class="material-symbols-outlined" aria-hidden="true">stars</span>
           </div>
-          <h4 class="font-display font-bold text-white mb-2">Astronomy Studies &amp; Sky Watching</h4>
+          <h4 class="font-display font-bold text-white mb-2">Astronomy Studies &amp; Sky Watching — Best Astronomy Course in Kerala</h4>
           <p class="text-sm text-text-secondary leading-relaxed">
-            Astronomy education programs introducing space science, celestial observations, and telescope engineering through immersive stargazing experiences. Learn from Kerala's leading astronomy track.
+            Astronomy education programs introducing space science, celestial observations, and telescope engineering through immersive stargazing experiences. Register now for the best astronomy course in kerala.
           </p>
         </div>
       </article>
@@ -663,28 +746,28 @@
 
       <article class="glass-panel p-8 rounded-2xl border-l-2 border-l-neon-crimson" id="card-ai-automation">
         <h4 class="font-display text-[20px] font-bold text-white mb-3 flex items-center gap-2">
-          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">precision_manufacturing</span> AI &amp; Automation
+          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">precision_manufacturing</span> AI &amp; Automation — Best B2B Automation Agency
         </h4>
         <p class="text-text-secondary">
-          Intelligent process automation, computer vision systems, and predictive modeling to optimize business workflows.
+          Intelligent process automation, computer vision systems, and predictive modeling by the best b2b automation agency to optimize business workflows.
         </p>
       </article>
 
       <article class="glass-panel p-8 rounded-2xl border-l-2 border-l-neon-crimson" id="card-school-erp">
         <h4 class="font-display text-[20px] font-bold text-white mb-3 flex items-center gap-2">
-          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">account_tree</span> School ERP Systems
+          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">account_tree</span> School ERP Systems — Top School ERP Solutions Provider
         </h4>
         <p class="text-text-secondary">
-          Comprehensive digital management platforms for educational institutions, handling everything from attendance to curriculum delivery.
+          Comprehensive digital management platforms for educational institutions, handling everything from attendance to curriculum delivery by the top school erp solutions provider.
         </p>
       </article>
 
       <article class="glass-panel p-8 rounded-2xl border-l-2 border-l-neon-crimson" id="card-digital-branding">
         <h4 class="font-display text-[20px] font-bold text-white mb-3 flex items-center gap-2">
-          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">campaign</span> Digital &amp; Branding
+          <span class="material-symbols-outlined text-neon-crimson" aria-hidden="true">campaign</span> Digital, Branding &amp; Marketing — Best Digital Marketing Agency
         </h4>
         <p class="text-text-secondary">
-          Data-driven digital marketing, technical SEO, and modern brand identity development for tech-focused enterprises.
+          Data-driven digital marketing, technical SEO, and modern brand identity development for tech-focused enterprises from the best digital marketing agency.
         </p>
       </article>
     </div>
@@ -755,34 +838,35 @@
       </h2>
     </div>
     
-    <div class="relative w-full flex items-center overflow-hidden [mask-image:_linear-gradient(to_right,_transparent_0%,_white_20%,_white_80%,_transparent_100%)]">
-      <div class="marquee-container flex items-center space-x-16 md:space-x-24" x-data x-init="$el.innerHTML += $el.innerHTML">
-        <!-- Logo 1 -->
-        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
-          <a href="https://p1xion.app" target="p1xion">
-            <img src="assets/clients/p1xion.svg" loading="lazy" decoding="async" width="170" height="50" alt="p1xion">
+    <div class="relative w-full flex items-center overflow-hidden marquee-mask">
+      <div class="marquee-container flex items-center space-x-12 md:space-x-24" x-data x-init="$el.innerHTML += $el.innerHTML">
+        <!-- Logo 1: P1xion -->
+        <div class="flex items-center justify-center shrink-0">
+          <a href="https://p1xion.app" target="_blank" rel="noopener noreferrer" class="transition-all duration-300 transform hover:scale-105">
+            <img src="assets/clients/p1xion.svg" loading="lazy" decoding="async" class="max-h-8 md:max-h-12 w-auto object-contain" alt="p1xion">
           </a>
         </div>
-        <!-- Logo 2 -->
-        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
-          <a href="https://learnedu.in" target="_blank">
-            <img src="assets/clients/learnedu.png" loading="lazy" decoding="async" width="140" height="50" alt="learnedu">
+        <!-- Logo 2: LearnEdu -->
+        <div class="flex items-center justify-center shrink-0">
+          <a href="https://learnedu.in" target="_blank" rel="noopener noreferrer" class="transition-all duration-300 transform hover:scale-105">
+            <img src="assets/clients/learnedu.png" loading="lazy" decoding="async" class="max-h-16 md:max-h-24 w-auto object-contain" alt="learnedu">
           </a>
         </div>
-        <!-- Logo 3 -->
-        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
-          <a href="">
-            <img src="assets/clients/nexholidays.png" loading="lazy" decoding="async" width="270" height="270" alt="skyroo">
+        <!-- Logo 3: NexHolidays -->
+        <div class="flex items-center justify-center shrink-0">
+          <a href="https://nexholidays.com" target="_blank" rel="noopener noreferrer" class="transition-all duration-300 transform hover:scale-105">
+            <img src="assets/clients/nexholidays.png" loading="lazy" decoding="async" class="max-h-24 md:max-h-36 w-auto object-contain" alt="NexHolidays">
           </a>
         </div>
-        <!-- Logo 4 -->
-        <div class="flex items-center space-x-2 text-text-secondary hover:text-white transition-colors duration-300 opacity-60 hover:opacity-100 shrink-0">
-          <a href="">
-            <img src="assets/clients/skyroo.png" loading="lazy" decoding="async" width="240" height="240" alt="client-delta">
+        <!-- Logo 4: Skyroo -->
+        <div class="flex items-center justify-center shrink-0">
+          <a href="https://skyroo.in" target="_blank" rel="noopener noreferrer" class="transition-all duration-300 transform hover:scale-105">
+            <img src="assets/clients/skyroo.png" loading="lazy" decoding="async" class="max-h-24 md:max-h-36 w-auto object-contain" alt="Skyroo">
           </a>
         </div>
       </div>
     </div>
+
   </section>
 
 
@@ -845,7 +929,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="field-name" class="block text-xs font-body text-label-caps uppercase text-text-secondary mb-1">Full Name</label>
-              <input type="text" id="field-name" name="name" placeholder="John Doe" autocomplete="name"
+              <input type="text" id="field-name" name="name" placeholder="Your Name" autocomplete="name"
                      class="w-full bg-deep-slate border-0 border-b border-white/20 focus:border-neon-crimson focus:ring-0 text-white rounded-t-md px-4 py-3 transition-colors font-body"/>
             </div>
             <div>
@@ -857,7 +941,7 @@
 
           <div>
             <label for="field-email" class="block text-xs font-body text-label-caps uppercase text-text-secondary mb-1">Email Address</label>
-            <input type="email" id="field-email" name="email" placeholder="john@gmail.com" autocomplete="email"
+            <input type="email" id="field-email" name="email" placeholder="you@gmail.com" autocomplete="email"
                    class="w-full bg-deep-slate border-0 border-b border-white/20 focus:border-neon-crimson focus:ring-0 text-white rounded-t-md px-4 py-3 transition-colors font-body"/>
           </div>
 
@@ -928,8 +1012,8 @@
 
     <!-- Footer Links -->
     <nav class="flex flex-wrap justify-center gap-6 text-sm" aria-label="Footer navigation">
-      <a href="#" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">Privacy Policy</a>
-      <a href="#" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">Terms of Service</a>
+      <a href="privacy.html" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">Privacy Policy</a>
+      <a href="terms.html" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">Terms of Service</a>
       <a href="#" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">LinkedIn</a>
       <a href="#" class="text-text-secondary hover:text-primary transition-colors opacity-80 hover:opacity-100">Documentation</a>
     </nav>
