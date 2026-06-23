@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — NEX.AI SOLUTIONS LLP</title>
+  <meta name="description" content="Privacy Policy for NEX.AI SOLUTIONS LLP." />
+  <link rel="icon" href="assets/brand/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'surface-container-lowest': '#110d0e',
+            'surface-container-low': '#1e1b1c',
+            'surface-container': '#231f20',
+            'text-secondary': '#e4bdbf',
+            'on-surface-variant': '#e4bdbf',
+            'neon-crimson': '#DF1F4F',
+            'glass-border': 'rgba(255, 255, 255, 0.1)'
+          },
+          spacing: {
+            'margin-mobile': '1rem',
+            'margin-desktop': '2rem'
+          },
+          maxWidth: { 'container-max': '1100px' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #231F20; color: #FFFFFF; }
+    .glass-panel { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .neon-glow { box-shadow: 0 0 20px rgba(223, 31, 79, 0.2); }
+    [x-cloak] { display: none !important; }
+  </style>
+  <script defer src="https://unpkg.com/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-neon-crimson selection:text-white font-body">
+
+<!-- ═══════════════════════════════════════════════════════════
+     HEADER / NAVIGATION
+     ═══════════════════════════════════════════════════════════ -->
+<header class="fixed top-0 w-full z-50 bg-white/5 backdrop-blur-md border-b border-glass-border"
+        x-data="{ mobileMenuOpen: false }">
+  <nav class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto"
+       aria-label="Primary navigation">
+    <!-- Logo -->
+    <a href="index.html" aria-label="NEX.AI Home">
+      <img src="assets/brand/logo.svg" alt="NEX.AI Solutions Logo" class="h-10 w-auto" width="160" height="40" />
+    </a>
+    <!-- Desktop Nav Links -->
+    <div class="hidden md:flex items-center space-x-8">
+      <a href="index.html#services" class="font-body text-sm text-on-surface-variant hover:text-on-surface px-2 py-1 rounded transition-all duration-300">Services</a>
+      <a href="index.html#about" class="font-body text-sm text-on-surface-variant hover:text-on-surface px-2 py-1 rounded transition-all duration-300">Robotics</a>
+      <a href="index.html#mission" class="font-body text-sm text-on-surface-variant hover:text-on-surface px-2 py-1 rounded transition-all duration-300">Mission</a>
+      <a href="index.html#contact" class="font-body text-sm text-on-surface-variant hover:text-on-surface px-2 py-1 rounded transition-all duration-300">Contact</a>
+      <a href="index.html#contact" class="bg-neon-crimson text-white px-6 py-2 rounded font-body text-sm neon-glow hover:scale-95 transform-gpu transition-all duration-300">Get Started</a>
+    </div>
+    <!-- Mobile Menu Toggle -->
+    <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white p-2" aria-label="Toggle mobile menu" :aria-expanded="mobileMenuOpen">
+      <span class="material-symbols-outlined" x-text="mobileMenuOpen ? 'close' : 'menu'"></span>
+    </button>
+  </nav>
+  <!-- Mobile Nav Panel -->
+  <div class="md:hidden bg-surface-container border-b border-glass-border absolute w-full left-0 top-full p-4 flex flex-col space-y-4 shadow-xl"
+       x-show="mobileMenuOpen"
+       x-cloak
+       x-transition:enter="transition ease-out duration-200"
+       x-transition:enter-start="opacity-0 -translate-y-2"
+       x-transition:enter-end="opacity-100 translate-y-0"
+       x-transition:leave="transition ease-in duration-150"
+       x-transition:leave-start="opacity-100 translate-y-0"
+       x-transition:leave-end="opacity-0 -translate-y-2">
+    <a @click="mobileMenuOpen = false" href="index.html#services" class="text-neon-crimson font-bold">Services</a>
+    <a @click="mobileMenuOpen = false" href="index.html#about" class="text-on-surface-variant">Robotics</a>
+    <a @click="mobileMenuOpen = false" href="index.html#mission" class="text-on-surface-variant">Mission</a>
+    <a @click="mobileMenuOpen = false" href="index.html#contact" class="text-on-surface-variant">Contact</a>
+    <a @click="mobileMenuOpen = false" href="index.html#contact" class="bg-neon-crimson text-white px-4 py-2 rounded text-center w-full mt-4 neon-glow">Get Started</a>
+  </div>
+</header>
+
+  <main class="pt-24 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold mb-2">Privacy Policy</h1>
+      <p class="text-sm opacity-60">Effective Date: 14/01/2026</p>
+    </div>
+
+    <article class="prose prose-invert max-w-none space-y-6 text-text-secondary">
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">1. Introduction</h2>
+        <p class="leading-relaxed">Nex.ai Solutions LLP is committed to protecting the privacy of our customers, website visitors, and users of our services. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, interact with our digital platforms, or use our services.</p>
+        <p class="leading-relaxed">By accessing our website or using our services, you agree to the terms outlined in this Privacy Policy.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">2. Information We Collect</h2>
+        <p class="leading-relaxed font-semibold text-white mt-4 mb-2">Personal Information</p>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+          <li>Full Name</li>
+          <li>Email Address</li>
+          <li>Phone Number</li>
+          <li>Company Name</li>
+          <li>Billing Information</li>
+          <li>Mailing Address</li>
+          <li>Information submitted through forms, WhatsApp, Messenger, email, or other communication channels</li>
+        </ul>
+        <p class="leading-relaxed font-semibold text-white mb-2">Automatically Collected Information</p>
+        <ul class="list-disc list-inside space-y-2">
+          <li>IP Address</li>
+          <li>Browser Type</li>
+          <li>Device Information</li>
+          <li>Operating System</li>
+          <li>Website Usage Data</li>
+          <li>Cookies and Similar Tracking Technologies</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">3. How We Use Your Information</h2>
+        <p class="leading-relaxed mb-3">We use the information collected to:</p>
+        <ul class="list-disc list-inside space-y-2">
+          <li>Provide and manage our services</li>
+          <li>Respond to inquiries and support requests</li>
+          <li>Process transactions and service requests</li>
+          <li>Improve our website and customer experience</li>
+          <li>Send service-related communications</li>
+          <li>Deliver marketing and promotional content (with consent where required)</li>
+          <li>Comply with legal and regulatory requirements</li>
+          <li>Prevent fraud, abuse, and unauthorised activities</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">4. Cookies and Tracking Technologies</h2>
+        <p class="leading-relaxed mb-3">Our website may use cookies, pixels, and similar technologies, including technologies provided by third-party services such as Meta (Facebook), Google, and analytics providers.</p>
+        <p class="leading-relaxed mb-3">These technologies help us:</p>
+        <ul class="list-disc list-inside space-y-2 mb-3">
+          <li>Analyse website traffic</li>
+          <li>Measure advertising performance</li>
+          <li>Improve user experience</li>
+          <li>Deliver relevant advertisements</li>
+        </ul>
+        <p class="leading-relaxed">Users can manage cookie preferences through their browser settings.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">5. Meta (Facebook & Instagram) Compliance</h2>
+        <p class="leading-relaxed mb-3">When you interact with our advertisements, Facebook Pages, Instagram accounts, Messenger, WhatsApp Business, or lead generation forms, certain information may be collected and processed by Meta Platforms Technologies.</p>
+        <p class="leading-relaxed mb-3">Information collected through Meta platforms may be used for:</p>
+        <ul class="list-disc list-inside space-y-2 mb-3">
+          <li>Customer support</li>
+          <li>Marketing communications</li>
+          <li>Lead management</li>
+          <li>Advertising optimization</li>
+          <li>Business analytics</li>
+        </ul>
+        <p class="leading-relaxed">Your use of Meta services is also subject to Meta's own privacy policies and terms.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">6. Information Sharing</h2>
+        <p class="leading-relaxed mb-4">We do not sell, rent, or trade personal information.</p>
+        <p class="leading-relaxed mb-3 font-semibold text-white">We may share information with:</p>
+        <p class="leading-relaxed font-semibold mb-2 text-white">Service Providers</p>
+        <ul class="list-disc list-inside space-y-2 mb-4">
+          <li>Website hosting providers</li>
+          <li>Payment processors</li>
+          <li>Email service providers</li>
+          <li>CRM platforms</li>
+          <li>Marketing and analytics providers</li>
+        </ul>
+        <p class="leading-relaxed font-semibold mb-2 text-white">Legal Requirements</p>
+        <p class="leading-relaxed">We may disclose information when required by law, regulation, court order, or governmental authority.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">7. Data Retention</h2>
+        <p class="leading-relaxed">We retain personal information only as long as necessary to:</p>
+        <ul class="list-disc list-inside space-y-2 mt-3">
+          <li>Provide services</li>
+          <li>Maintain business records</li>
+          <li>Meet legal obligations</li>
+          <li>Resolve disputes</li>
+          <li>Enforce agreements</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">8. Data Security</h2>
+        <p class="leading-relaxed">We implement appropriate technical and organisational security measures to protect personal information from unauthorised access, disclosure, alteration, or destruction.</p>
+        <p class="leading-relaxed">However, no online system can guarantee absolute security.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">9. Your Rights</h2>
+        <p class="leading-relaxed mb-3">Subject to applicable laws, users may have the right to:</p>
+        <ul class="list-disc list-inside space-y-2 mb-3">
+          <li>Access their personal information</li>
+          <li>Request correction of inaccurate information</li>
+          <li>Request deletion of personal data</li>
+          <li>Withdraw consent where applicable</li>
+          <li>Object to certain processing activities</li>
+        </ul>
+        <p class="leading-relaxed">Requests may be submitted using the contact information provided below.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">10. Third-Party Links</h2>
+        <p class="leading-relaxed">Our website may contain links to third-party websites. We are not responsible for the privacy practices or content of external websites.</p>
+        <p class="leading-relaxed">Users are encouraged to review the privacy policies of any third-party sites they visit.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">11. Children's Privacy</h2>
+        <p class="leading-relaxed">Our services are not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">12. Changes to This Privacy Policy</h2>
+        <p class="leading-relaxed">We may update this Privacy Policy periodically. Any updates will be posted on this page with a revised effective date.</p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-4">13. Contact Information</h2>
+        <p class="leading-relaxed"><strong>Nex.ai Solutions LLP</strong></p>
+        <p class="leading-relaxed">Email: <a href="mailto:info@nex.ai" class="text-neon-crimson hover:underline">info@nex.ai</a></p>
+        <p class="leading-relaxed">Website: <a href="https://www.thenex.ai" class="text-neon-crimson hover:underline" target="_blank">https://www.thenex.ai</a></p>
+        <p class="leading-relaxed mt-4">For privacy-related inquiries, requests, or concerns, please contact us at the email address listed above.</p>
+      </section>
+
+      <section class="border-t border-white/10 pt-6 mt-8">
+        <p class="text-sm opacity-60">Last Updated: 23/06/2026</p>
+        <p class="text-sm opacity-60">Nex.ai Solutions LLP — All Rights Reserved.</p>
+      </section>
+    </article>
+  </main>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════ -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-glass-border mt-20">
+  <div class="flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-6 max-w-container-max mx-auto">
+    <!-- Brand -->
+    <div class="text-center md:text-left">
+      <img src="assets/brand/logo.svg" alt="NEX.AI Solutions Logo" class="h-12 w-auto mb-2 mx-auto md:mx-0" width="128" height="32" loading="lazy" decoding="async" />
+    </div>
+    <!-- Footer Links -->
+    <nav class="flex flex-wrap justify-center gap-6 text-sm" aria-label="Footer navigation">
+      <a href="privacy.html" class="text-text-secondary hover:text-neon-crimson transition-colors opacity-80 hover:opacity-100">Privacy Policy</a>
+      <a href="terms.html" class="text-text-secondary hover:text-neon-crimson transition-colors opacity-80 hover:opacity-100">Terms of Service</a>
+      <a href="#" class="text-text-secondary hover:text-neon-crimson transition-colors opacity-80 hover:opacity-100">LinkedIn</a>
+      <a href="#" class="text-text-secondary hover:text-neon-crimson transition-colors opacity-80 hover:opacity-100">Documentation</a>
+    </nav>
+    <!-- Copyright -->
+    <p class="font-body text-sm text-text-secondary opacity-80">&copy; 2026 NEX.AI SOLUTIONS LLP. Engineered for the Future.</p>
+  </div>
+</footer>
+
+  <script defer src="assets/js/observers.js"></script>
+</body>
+</html>
