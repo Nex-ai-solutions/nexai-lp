@@ -1,5 +1,4 @@
-Contact: mailto:info@lumrix.in
-Expires: 2027-06-20T12:00:00.000Z
-Encryption: https://www.thenex.ai/pgp-key.txt
-Preferred-Languages: en
+Contact: mailto:info@thenex.ai
+Expires: 2027-06-30T12:00:00.000Z
+Preferred-Languages: en, ml
 Canonical: https://www.thenex.ai/.well-known/security.txt

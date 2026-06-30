@@ -1,8 +1,16 @@
-# robots.txt for NEX.AI SOLUTIONS LLP
+# robots.txt — NEX.AI SOLUTIONS LLP
+# https://www.thenex.ai/
 
-# Allow all search engine crawlers and AI scraper/training engines (GPT, Claude, etc.)
+# Allow all search engine crawlers, including AI training bots
 User-agent: *
 Allow: /
 
-# Reference the sitemap location
+# Block crawling of assets folders that add no SEO value
+Disallow: /assets/js/
+Disallow: /assets/fonts/
+
+# Sitemaps
 Sitemap: https://www.thenex.ai/sitemap.xml
+
+# Crawl-delay hint (optional — some bots respect this)
+Crawl-delay: 2
