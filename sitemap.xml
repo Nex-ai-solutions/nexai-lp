@@ -1,57 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Homepage — highest priority -->
-  <url>
-    <loc>https://www.thenex.ai/</loc>
-    <lastmod>2026-06-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.thenex.ai/"/>
-    <xhtml:link rel="alternate" hreflang="en"    href="https://www.thenex.ai/"/>
-    <image:image>
-      <image:loc>https://www.thenex.ai/assets/brand/og-preview.jpg</image:loc>
-      <image:title>NEX.AI Solutions — Best AI Company in Malappuram, Kerala</image:title>
-      <image:caption>NEX.AI Solutions LLP — AI automation, robotics education and STEM programs in Malappuram, Kerala</image:caption>
-      <image:geo_location>Malappuram, Kerala, India</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.thenex.ai/assets/images/hero-mockup.webp</image:loc>
-      <image:title>Futuristic AI neural core — NEX.AI Solutions Malappuram</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.thenex.ai/assets/images/robotics-lab-setup.webp</image:loc>
-      <image:title>School Robotics Lab Setup — NEX.AI Solutions Kerala</image:title>
-      <image:caption>Turnkey school robotics lab setup by NEX.AI Solutions — best robotics lab provider in Kerala</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.thenex.ai/assets/images/astronomy-skywatching.webp</image:loc>
-      <image:title>Best Astronomy Course Kerala — NEX.AI Solutions</image:title>
-      <image:caption>Astronomy sky watching and telescope training by NEX.AI Solutions — best astronomy course in Kerala</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.thenex.ai/assets/images/online-class.webp</image:loc>
-      <image:title>Best Robotics AI Class Malappuram — NEX.AI 1:1 Online Coding</image:title>
-      <image:caption>1:1 live online robotics and coding class — best robotics AI class in Malappuram, Kerala</image:caption>
-    </image:image>
-  </url>
+    <url>
+        <loc>https://www.thenex.ai/</loc>
+        <lastmod>2025-06-30</lastmod>
+    </url>
 
-  <!-- Privacy Policy -->
-  <url>
-    <loc>https://www.thenex.ai/privacy.html</loc>
-    <lastmod>2026-06-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
+    <url>
+        <loc>https://www.thenex.ai/privacy.html</loc>
+        <lastmod>2025-06-23</lastmod>
+    </url>
 
-  <!-- Terms of Service -->
-  <url>
-    <loc>https://www.thenex.ai/terms.html</loc>
-    <lastmod>2026-06-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.3</priority>
-  </url>
+    <url>
+        <loc>https://www.thenex.ai/terms.html</loc>
+        <lastmod>2025-06-23</lastmod>
+    </url>
 
 </urlset>
