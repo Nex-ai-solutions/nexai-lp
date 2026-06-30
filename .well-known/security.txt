@@ -1,4 +1,4 @@
 Contact: mailto:info@thenex.ai
 Expires: 2027-06-30T12:00:00.000Z
 Preferred-Languages: en, ml
-Canonical: https://www.thenex.ai/.well-known/security.txt
+Canonical: https://thenex.ai/.well-known/security.txt

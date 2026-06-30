@@ -133,12 +133,12 @@ git push -u origin main
 ### Step 4: Map Your Custom Domain + Automatic SSL
 
 1. In your Pages project → **Custom domains** → **Set up a custom domain**.
-2. Enter `thenex.ai` (and optionally `www.thenex.ai`).
+2. Enter `thenex.ai` (and optionally `thenex.ai`).
 3. Cloudflare will automatically:
    - Create the required `CNAME` DNS records
    - Provision **free SSL/TLS certificates** (Universal SSL)
    - Enable **automatic HTTPS redirects**
-4. Your site is now live at `https://www.thenex.ai` with:
+4. Your site is now live at `https://thenex.ai` with:
    - 🌍 **Global CDN edge caching** (300+ data centers)
    - 🔒 **Automatic SSL renewal** (zero maintenance)
    - 🚀 **Automatic deployments** on every `git push` to `main`
@@ -223,5 +223,5 @@ See [LICENSE](./LICENSE) for details.
 <p align="center">
   <strong>NEX.AI SOLUTIONS LLP</strong><br/>
   <em>Innovate. Automate. Achieve.</em><br/>
-  <a href="https://www.thenex.ai">www.thenex.ai</a> · <a href="mailto:info@thenex.ai">info@thenex.ai</a> · +91 9605 9000 73
+  <a href="https://thenex.ai">thenex.ai</a> · <a href="mailto:info@thenex.ai">info@thenex.ai</a> · +91 9605 9000 73
 </p>
