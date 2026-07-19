@@ -46,11 +46,11 @@ export function StatCounter({
 
   return (
     <div ref={ref}>
-      <div className={`text-4xl md:text-5xl font-semibold tracking-tight ${dark ? "text-white" : "text-dark"}`}>
+      <div className={`text-4xl md:text-5xl font-semibold tracking-tight ${dark ? "bg-gradient-to-br from-warning to-primary bg-clip-text text-transparent" : "text-dark"}`}>
         {count}
         {suffix}
       </div>
-      <div className={`mt-2 text-sm ${dark ? "text-white/60" : "text-text-secondary"}`}>{label}</div>
+      <div className={`mt-2 text-sm ${dark ? "text-gray-400 font-medium uppercase tracking-wider" : "text-text-secondary"}`}>{label}</div>
     </div>
   );
 }

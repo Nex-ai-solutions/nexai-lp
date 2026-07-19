@@ -7,8 +7,11 @@ import { NewsletterForm } from "../sections/NewsletterForm";
 
 export function Footer() {
   return (
-    <footer className="bg-dark text-white">
-      <Container>
+    <footer className="bg-[#0a0a0c] text-white relative overflow-hidden z-20 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.8)]">
+      {/* Bottom Glow */}
+      <div className="absolute -bottom-[200px] left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#ff0044]/20 rounded-full blur-[120px] pointer-events-none"></div>
+      
+      <Container className="relative z-10">
         <div className="py-16 grid grid-cols-2 md:grid-cols-5 gap-10">
           <div className="col-span-2">
             <Link href="/" className="inline-block">

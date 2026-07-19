@@ -15,10 +15,10 @@ export function IndustryPillRow({
         >
           <Link
             href={`/industries/${industry.slug}`}
-            className="relative flex items-center justify-center overflow-hidden rounded-full bg-white border border-border/60 px-6 py-3.5 text-sm md:text-base font-medium text-dark shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] transition-all duration-300 hover:shadow-[0_8px_30px_-4px_rgba(223,31,79,0.2)] hover:border-primary group"
+            className="relative flex items-center justify-center overflow-hidden rounded-full bg-white/5 border border-white/10 px-6 py-3.5 text-sm md:text-base font-medium text-white/80 shadow-sm transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,68,0.3)] hover:border-[#ff0044] group"
           >
-            <div className="absolute inset-0 translate-y-full bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 transition-transform duration-500 ease-out group-hover:translate-y-0" />
-            <span className="relative z-10 group-hover:text-primary transition-colors duration-300">
+            <div className="absolute inset-0 translate-y-full bg-gradient-to-r from-[#ff0044]/10 via-[#ff0044]/20 to-[#ff0044]/10 transition-transform duration-500 ease-out group-hover:translate-y-0" />
+            <span className="relative z-10 group-hover:text-white transition-colors duration-300">
               {industry.name}
             </span>
           </Link>
