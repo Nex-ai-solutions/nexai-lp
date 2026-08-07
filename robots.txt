@@ -1,0 +1,16 @@
+# robots.txt — NEX.AI SOLUTIONS LLP
+# https://thenex.ai/
+
+# Allow all search engine crawlers, including AI training bots
+User-agent: *
+Allow: /
+
+# Block crawling of assets folders that add no SEO value
+Disallow: /assets/js/
+Disallow: /assets/fonts/
+
+# Sitemaps
+Sitemap: https://thenex.ai/sitemap.xml
+
+# Crawl-delay hint (optional — some bots respect this)
+Crawl-delay: 2
