@@ -10,9 +10,9 @@ export const site = {
   workingHours: "Monday–Friday, 9:00 AM–5:00 PM",
   address: "Remote-first · Serving clients worldwide",
   social: [
-    { label: "LinkedIn", href: "https://linkedin.com" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/nexaisolutionsllp" },
     { label: "X", href: "https://x.com" },
-    { label: "Instagram", href: "https://instagram.com" },
+    { label: "Instagram", href: "https://www.instagram.com/thenex.ai" },
     { label: "YouTube", href: "https://youtube.com" },
   ],
 };
@@ -21,7 +21,7 @@ export const stats = [
   { value: 10, suffix: "+", label: "Projects Delivered" },
   { value: 3, suffix: "", label: "Industries Served" },
   { value: 98, suffix: "%", label: "Client Satisfaction" },
-  { value: 25, suffix: "+", label: "Years Combined Experience" },
+  { value: 8, suffix: "+", label: "Months Combined Experience" },
 ];
 
 export const differentiators = [

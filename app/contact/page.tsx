@@ -123,7 +123,7 @@ export default function ContactPage() {
                     If you&apos;d rather skip the form and talk through your project directly, reach out and we&apos;ll find a time that works. Email gets you the fastest response from our core team.
                   </p>
                   <div className="mt-8">
-                    <Button href={`mailto:${site.email}`} size="lg" className="w-full sm:w-auto">
+                    <Button href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`} size="lg" className="w-full sm:w-auto">
                       Email Us to Book a Call
                     </Button>
                   </div>
@@ -222,7 +222,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-bold text-lg text-dark">Email</h3>
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed font-medium">
-                  <a href={`mailto:${site.email}`} className="hover:text-primary transition-colors">
+                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`} target="_blank" className="hover:text-primary transition-colors">
                     {site.email}
                   </a>
                 </p>

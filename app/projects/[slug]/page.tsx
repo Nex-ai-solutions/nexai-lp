@@ -188,22 +188,24 @@ export default async function ProjectPage({
         </RevealOnScroll>
       </Section>
 
-      {/* Screenshots (Surface Grid Recessed Layer) */}
-      <Section variant="surface" className="relative overflow-hidden">
-        <RevealOnScroll>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-dark mb-10">Product Screenshots</h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <div
-                key={n}
-                className="aspect-video rounded-card bg-white border border-border flex items-center justify-center shadow-card hover:shadow-card-hover transition-all"
-              >
-                <span className="text-text-secondary text-sm font-medium">{project.name} Screenshot #{n}</span>
-              </div>
-            ))}
-          </div>
-        </RevealOnScroll>
-      </Section>
+      {/* Screenshots (Surface Grid Recessed Layer) - Hiding for now */}
+      {false && (
+        <Section variant="surface" className="relative overflow-hidden">
+          <RevealOnScroll>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-dark mb-10">Product Screenshots</h2>
+            <div className="grid gap-6 md:grid-cols-3">
+              {[1, 2, 3].map((n) => (
+                <div
+                  key={n}
+                  className="aspect-video rounded-card bg-white border border-border flex items-center justify-center shadow-card hover:shadow-card-hover transition-all"
+                >
+                  <span className="text-text-secondary/50 font-medium">Image {n}</span>
+                </div>
+              ))}
+            </div>
+          </RevealOnScroll>
+        </Section>
+      )}
 
       {/* Results (Dark Floating Layer) */}
       <Section variant="dark" className="relative overflow-hidden">

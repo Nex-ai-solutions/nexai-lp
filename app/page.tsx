@@ -12,11 +12,15 @@ import { CTASection } from "@/components/sections/CTASection";
 import { solutions } from "@/lib/data/solutions";
 import { projects } from "@/lib/data/projects";
 import { industries } from "@/lib/data/industries";
-import { stats, differentiators, testimonials, heroStats } from "@/lib/data/site";
+import { stats, differentiators, heroStats } from "@/lib/data/site";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
+  const testimonials = projects.map(p => ({
+    ...p.testimonial,
+    company: p.client
+  }));
 
   return (
     <>
