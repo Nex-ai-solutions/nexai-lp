@@ -7,19 +7,16 @@ import { StatCounter } from "@/components/sections/StatCounter";
 import { SolutionCard } from "@/components/sections/SolutionCard";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { TestimonialCard } from "@/components/sections/TestimonialCard";
-import { ArticleCard } from "@/components/sections/ArticleCard";
 import { IndustryPillRow } from "@/components/sections/IndustryPill";
 import { CTASection } from "@/components/sections/CTASection";
 import { solutions } from "@/lib/data/solutions";
 import { projects } from "@/lib/data/projects";
 import { industries } from "@/lib/data/industries";
-import { articles } from "@/lib/data/resources";
 import { stats, differentiators, testimonials, heroStats } from "@/lib/data/site";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
-  const latestArticles = articles.slice(0, 3);
 
   return (
     <>
@@ -297,31 +294,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Latest Resources */}
-      <Section variant="surface" className="relative">
-        <RevealOnScroll>
-          <div className="flex items-end justify-between mb-16 gap-4 flex-wrap relative z-10">
-            <div className="max-w-2xl">
-              <span className="inline-block py-1 px-3 rounded-full bg-primary/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">Latest Resources</span>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-dark">
-                Ideas worth borrowing
-              </h2>
-            </div>
-            <Button href="/resources" variant="secondary" className="group">
-              Visit Resources <ArrowRight size={18} className="inline ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
-          </div>
-        </RevealOnScroll>
-        <div className="grid gap-8 md:grid-cols-3 relative z-10">
-          {latestArticles.map((article, i) => (
-            <RevealOnScroll key={article.slug} delay={i * 80}>
-              <div className="h-full">
-                <ArticleCard article={article} />
-              </div>
-            </RevealOnScroll>
-          ))}
-        </div>
-      </Section>
+
 
       <CTASection
         headline="Ready to build something better?"

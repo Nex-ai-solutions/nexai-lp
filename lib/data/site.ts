@@ -4,9 +4,10 @@ export const site = {
   tagline: "AI, Automation, and Software That Move Your Business Forward",
   description:
     "Nex.ai builds the AI, automation, and software systems that move businesses forward — and makes advanced technology accessible for the next generation through STEM education.",
-  url: "https://nexailp.example",
-  email: "hello@nexai.example",
-  phone: "+1 (555) 010-2030",
+  url: "https://thenex.ai",
+  email: "info@thenex.ai",
+  phone: "+919605900073",
+  workingHours: "Monday–Friday, 9:00 AM–5:00 PM",
   address: "Remote-first · Serving clients worldwide",
   social: [
     { label: "LinkedIn", href: "https://linkedin.com" },

@@ -11,18 +11,19 @@ const interests = [
   "Other",
 ];
 
-const inputClasses =
-  "w-full rounded-btn px-4 h-11 text-sm outline-none border bg-white border-border text-dark placeholder:text-text-secondary focus-visible:border-primary transition-colors";
-
-const labelClasses = "block text-sm font-medium text-dark mb-1.5";
-
-export function ContactForm() {
+export function ContactForm({ dark = false }: { dark?: boolean }) {
   const [status, setStatus] = useState<"idle" | "submitted">("idle");
+
+  const inputClasses = dark
+    ? "w-full rounded-btn px-4 h-11 text-sm outline-none border bg-white/5 border-white/10 text-white placeholder:text-white/40 focus-visible:border-primary focus-visible:bg-white/10 transition-colors"
+    : "w-full rounded-btn px-4 h-11 text-sm outline-none border bg-white border-border text-dark placeholder:text-text-secondary focus-visible:border-primary transition-colors";
+
+  const labelClasses = dark
+    ? "block text-sm font-medium text-white/90 mb-1.5"
+    : "block text-sm font-medium text-dark mb-1.5";
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // No backend is wired up yet — this simply reflects a successful
-    // submission in the UI so the form can be reviewed end-to-end.
     setStatus("submitted");
   }
 
@@ -31,10 +32,14 @@ export function ContactForm() {
       <div
         role="status"
         aria-live="polite"
-        className="rounded-card border border-border bg-white p-8 shadow-card text-center"
+        className={
+          dark
+            ? "glass-panel-dark p-8 rounded-card text-center"
+            : "rounded-card border border-border bg-white p-8 shadow-card text-center"
+        }
       >
-        <h3 className="text-xl font-semibold text-dark">Message sent</h3>
-        <p className="mt-2 text-sm text-text-secondary leading-relaxed">
+        <h3 className={`text-xl font-semibold ${dark ? "text-white" : "text-dark"}`}>Message sent</h3>
+        <p className={`mt-2 text-sm leading-relaxed ${dark ? "text-white/70" : "text-text-secondary"}`}>
           Thanks for reaching out — a member of our team will get back to you
           within one business day.
         </p>
@@ -45,7 +50,11 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-card border border-border bg-white p-8 shadow-card flex flex-col gap-5"
+      className={
+        dark
+          ? "glass-panel-dark p-8 rounded-card flex flex-col gap-5"
+          : "rounded-card border border-border bg-white p-8 shadow-card flex flex-col gap-5"
+      }
     >
       {/* Honeypot field for basic spam protection — hidden from real users */}
       <div className="hidden" aria-hidden="true">
@@ -70,7 +79,7 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            placeholder="Jane Doe"
+            placeholder="Full Name"
             className={inputClasses}
           />
         </div>
@@ -84,7 +93,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            placeholder="jane@company.com"
+            placeholder="email"
             className={inputClasses}
           />
         </div>
@@ -100,7 +109,7 @@ export function ContactForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            placeholder="+1 (555) 010-2030"
+            placeholder="Whatsapp number"
             className={inputClasses}
           />
         </div>
@@ -130,11 +139,11 @@ export function ContactForm() {
           defaultValue=""
           className={`${inputClasses} appearance-none`}
         >
-          <option value="" disabled>
+          <option value="" disabled className={dark ? "bg-[#0a0a0c] text-white" : ""}>
             Select an area
           </option>
           {interests.map((interest) => (
-            <option key={interest} value={interest}>
+            <option key={interest} value={interest} className={dark ? "bg-[#0a0a0c] text-white" : ""}>
               {interest}
             </option>
           ))}

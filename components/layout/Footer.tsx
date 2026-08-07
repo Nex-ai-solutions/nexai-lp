@@ -32,7 +32,6 @@ export function Footer() {
           <FooterColumn title="Solutions" items={footerNav.solutions} />
           <FooterColumn title="Industries" items={footerNav.industries} />
           <FooterColumn title="Company" items={footerNav.company} />
-          <FooterColumn title="Resources" items={footerNav.resources} />
         </div>
 
         <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">

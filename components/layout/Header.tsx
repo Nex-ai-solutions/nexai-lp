@@ -7,10 +7,10 @@ import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Container } from "../ui/Container";
 import { Button } from "../ui/Button";
-import { solutionsNav, industriesNav, resourcesNav } from "@/lib/data/nav";
+import { solutionsNav, industriesNav } from "@/lib/data/nav";
 import { site } from "@/lib/data/site";
 
-type MenuKey = "solutions" | "industries" | "resources" | null;
+type MenuKey = "solutions" | "industries" | null;
 
 export function Header() {
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
@@ -18,7 +18,7 @@ export function Header() {
   const pathname = usePathname();
 
   // Define which pages use the dark theme navbar
-  const isDarkPage = pathname === "/";
+  const isDarkPage = pathname === "/" || pathname === "/contact" || pathname === "/about" || pathname.startsWith("/solutions") || pathname.startsWith("/industries") || pathname.startsWith("/projects");
 
   // Dynamic classes based on theme
   const headerBg = isDarkPage ? "bg-[#0a0a0c]/80 border-white/5" : "bg-white/90 border-border shadow-sm";
@@ -108,34 +108,6 @@ export function Header() {
             Projects
           </Link>
 
-          <NavDropdown
-            label="Resources"
-            href="/resources"
-            open={openMenu === "resources"}
-            onEnter={() => setOpenMenu("resources")}
-            isDark={isDarkPage}
-          >
-            <div className="grid grid-cols-1 gap-1 p-3 w-56">
-              {resourcesNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`rounded-lg px-3 py-2 text-sm transition-colors ${isDarkPage ? "text-white/80 hover:text-white hover:bg-white/5" : "text-text-secondary hover:text-dark hover:bg-surface"}`}
-                  onClick={() => setOpenMenu(null)}
-                >
-                  {item.label}
-                </Link>
-              ))}
-              <Link
-                href="/resources"
-                className={`rounded-lg px-3 py-2 border-t mt-1 pt-3 text-sm font-medium text-primary transition-colors ${isDarkPage ? "border-white/10 hover:bg-white/5" : "border-border hover:bg-surface"}`}
-                onClick={() => setOpenMenu(null)}
-              >
-                View all Resources →
-              </Link>
-            </div>
-          </NavDropdown>
-
           <Link
             href="/about"
             className={`px-4 py-2 text-sm font-medium transition-colors ${navItemClass}`}
@@ -172,7 +144,6 @@ export function Header() {
             >
               Projects
             </Link>
-            <MobileSection title="Resources" href="/resources" items={resourcesNav} close={() => setMobileOpen(false)} isDark={isDarkPage} />
             <Link
               href="/about"
               className={`px-3 py-3 text-sm font-medium border-t transition-colors ${isDarkPage ? "text-white/80 hover:text-white border-white/5" : "text-text-secondary hover:text-dark border-border"}`}
