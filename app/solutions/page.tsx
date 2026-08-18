@@ -8,6 +8,9 @@ import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { solutions } from "@/lib/data/solutions";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/solutions',
+  },
   title: "Solutions",
   description:
     "Software development, AI & automation, digital growth, and STEM education solutions from Nex.ai.",

@@ -18,6 +18,7 @@ export async function generateMetadata({
   const author = getAuthor(slug);
   if (!author) return {};
   return {
+    alternates: { canonical: `/resources/authors/${slug}` },
     title: author.name,
     description: author.bio,
   };

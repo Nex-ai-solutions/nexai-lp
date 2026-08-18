@@ -5,6 +5,9 @@ import { ArticleCard } from "@/components/sections/ArticleCard";
 import { getArticlesByType } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/resources/case-studies',
+  },
   title: "Case Studies",
   description:
     "Real client engagements, results, and technical breakdowns from Nex.ai's work in AI, automation, and software development.",

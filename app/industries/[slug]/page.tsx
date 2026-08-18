@@ -28,7 +28,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
-  return { title: industry.seoTitle, description: industry.seoDescription };
+  return { alternates: { canonical: `/industries/${slug}` }, title: industry.seoTitle, description: industry.seoDescription };
 }
 
 export default async function IndustryPage({

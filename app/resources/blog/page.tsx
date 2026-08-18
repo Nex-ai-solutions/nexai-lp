@@ -5,6 +5,9 @@ import { ArticleCard } from "@/components/sections/ArticleCard";
 import { getArticlesByType } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/resources/blog',
+  },
   title: "Blog",
   description:
     "Perspectives on AI, automation, software development, and STEM education from the Nex.ai team.",

@@ -8,6 +8,9 @@ import { NewsletterForm } from "@/components/sections/NewsletterForm";
 import { articles, getArticlesByType, getAuthor, ArticleType } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/resources',
+  },
   title: "Resources",
   description:
     "Guides, blog posts, case studies, and news from Nex.ai — practical thinking on AI, automation, software development, and STEM education.",

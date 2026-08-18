@@ -10,6 +10,9 @@ import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { site } from "@/lib/data/site";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/contact',
+  },
   title: "Contact",
   description:
     "Get in touch with Nex.ai about software development, AI & automation, digital growth, or STEM education — or book a call directly.",

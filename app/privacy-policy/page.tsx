@@ -2,6 +2,9 @@ import { Metadata } from "next";
 import { site } from "@/lib/data/site";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/privacy-policy',
+  },
   title: "Privacy Policy",
   description: `Privacy Policy for ${site.legalName}. Learn how we collect, use, and protect your information.`,
 };

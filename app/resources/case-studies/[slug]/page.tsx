@@ -16,6 +16,7 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article || article.type !== "case-study") return {};
   return {
+    alternates: { canonical: `/resources/case-studies/${slug}` },
     title: article.title,
     description: article.excerpt,
   };

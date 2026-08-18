@@ -9,6 +9,9 @@ import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { industries } from "@/lib/data/industries";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/industries',
+  },
   title: "Industries",
   description: "Technology solutions tailored for education, startups, small business, healthcare, retail, and construction.",
 };

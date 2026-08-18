@@ -31,6 +31,7 @@ export async function generateMetadata({
   const solution = getSolution(slug);
   if (!solution) return {};
   return {
+    alternates: { canonical: `/solutions/${slug}` },
     title: solution.seoTitle,
     description: solution.seoDescription,
   };

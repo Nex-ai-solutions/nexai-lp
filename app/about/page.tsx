@@ -10,6 +10,9 @@ import { site } from "@/lib/data/site";
 import { authors } from "@/lib/data/resources";
 
 export const metadata: Metadata = {
+  alternates: {
+    canonical: '/about',
+  },
   title: "About",
   description:
     "Nex.ai bridges the gap between technology and real-world applications — building practical AI, automation, and software solutions, and STEM programs that make advanced technology accessible.",

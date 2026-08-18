@@ -1,3 +1,4 @@
+import { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
@@ -309,3 +310,9 @@ export default function Home() {
     </>
   );
 }
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
