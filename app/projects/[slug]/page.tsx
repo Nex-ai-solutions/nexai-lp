@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/ui/Section";
 import { ProcessSteps } from "@/components/sections/ProcessSteps";
@@ -11,7 +12,10 @@ import { MouseGlow } from "@/components/ui/MouseGlow";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { Button } from "@/components/ui/Button";
 import { projects, getProject, Project } from "@/lib/data/projects";
-import { process } from "@/lib/data/solutions";
+import { getIndustry } from "@/lib/data/industries";
+import { getSolution, process } from "@/lib/data/solutions";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -25,11 +29,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return {
-    alternates: { canonical: `/projects/${slug}` },
-    title: project.name,
-    description: project.summary,
-  };
+  return pageMetadata({
+    title: `${project.name} | ${project.client}`,
+    description: `${project.summary} Result: ${project.result}.`,
+    path: `/projects/${slug}`,
+  });
 }
 
 function getRelatedProjects(project: Project): Project[] {
@@ -53,10 +57,18 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  const facts = [
+  const facts: { label: string; value: string; href?: string }[] = [
     { label: "Client", value: project.client },
-    { label: "Industry", value: project.industry },
-    { label: "Services", value: project.solutionName },
+    {
+      label: "Industry",
+      value: project.industry,
+      href: getIndustry(project.industrySlug) && `/industries/${project.industrySlug}`,
+    },
+    {
+      label: "Services",
+      value: project.solutionName,
+      href: getSolution(project.solutionSlug) && `/solutions/${project.solutionSlug}`,
+    },
     { label: "Timeline", value: project.timeline },
     { label: "Technologies", value: project.technologies.join(", ") },
   ];
@@ -65,6 +77,13 @@ export default async function ProjectPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+          { name: project.name, path: `/projects/${project.slug}` },
+        ])}
+      />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -100,7 +119,7 @@ export default async function ProjectPage({
           />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 {project.industry}
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -133,10 +152,19 @@ export default async function ProjectPage({
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5 glass-panel-dark p-8 rounded-card relative z-20">
             {facts.map((fact) => (
               <div key={fact.label}>
-                <span className="block text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                <span className="block text-xs font-bold uppercase tracking-wider text-primary-light mb-2">
                   {fact.label}
                 </span>
-                <span className="text-white font-medium text-sm leading-relaxed">{fact.value}</span>
+                {fact.href ? (
+                  <Link
+                    href={fact.href}
+                    className="text-white font-medium text-sm leading-relaxed underline underline-offset-4 hover:text-primary-light transition-colors"
+                  >
+                    {fact.value}
+                  </Link>
+                ) : (
+                  <span className="text-white font-medium text-sm leading-relaxed">{fact.value}</span>
+                )}
               </div>
             ))}
           </div>
@@ -223,7 +251,7 @@ export default async function ProjectPage({
           <div className="grid gap-8 sm:grid-cols-3 relative z-20">
             {project.results.map((r) => (
               <div key={r.label} className="glass-panel-dark p-8 rounded-card text-center transition-all duration-300 hover:border-white/20">
-                <div className="text-4xl font-bold tracking-tight text-primary">{r.metric}</div>
+                <div className="text-4xl font-bold tracking-tight text-primary-light">{r.metric}</div>
                 <p className="mt-3 text-sm text-white/70 leading-relaxed font-medium">{r.label}</p>
               </div>
             ))}

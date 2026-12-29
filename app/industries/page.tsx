@@ -7,18 +7,25 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { industries } from "@/lib/data/industries";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/industries',
-  },
-  title: "Industries",
-  description: "Technology solutions tailored for education, startups, small business, healthcare, retail, and construction.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Industries: Education, Retail, Healthcare & More",
+  description:
+    "AI automation, custom software, and digital tools shaped around education, startups, small business, healthcare, retail, and construction.",
+  path: "/industries",
+});
 
 export default function IndustriesPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries" },
+        ])}
+      />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -47,7 +54,7 @@ export default function IndustriesPage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Industries" }]} dark />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 Industries We Serve
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -78,9 +85,9 @@ export default function IndustriesPage() {
                 className="group block rounded-card border border-border bg-white p-8 shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover hover:border-primary/40 h-full flex flex-col justify-between"
               >
                 <div>
-                  <h3 className="text-xl font-bold text-dark group-hover:text-primary transition-colors">
+                  <h2 className="text-xl font-bold text-dark group-hover:text-primary transition-colors">
                     {industry.name}
-                  </h3>
+                  </h2>
                   <p className="mt-3 text-sm text-text-secondary leading-relaxed font-medium">
                     {industry.heroSubhead}
                   </p>

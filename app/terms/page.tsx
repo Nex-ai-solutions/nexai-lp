@@ -1,13 +1,14 @@
 import { Metadata } from "next";
 import { site } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/terms',
-  },
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: `Terms of Service governing the use of ${site.legalName} website and services.`,
-};
+  description:
+    "The Terms of Service for using the Nex.ai Solutions LLP website and services, covering payments, intellectual property, liability, and governing law.",
+  path: "/terms",
+});
 
 interface Subsection {
   subtitle?: string;
@@ -71,7 +72,7 @@ const sections: SectionItem[] = [
       "Use our services only for lawful purposes.",
       "Not engage in activities that may damage, disrupt, or interfere with our systems.",
       "Not attempt unauthorised access to our platforms or data.",
-      "Do not use our services for fraudulent, illegal, harmful, or misleading activities.",
+      "Not use our services for fraudulent, illegal, harmful, or misleading activities.",
     ],
   },
   {
@@ -238,6 +239,12 @@ const sections: SectionItem[] = [
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ])}
+      />
       <div className="border-b border-border pb-8">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-dark">
           Terms of Service
@@ -253,7 +260,7 @@ export default function TermsPage() {
 
       <div className="mt-12 flex flex-col gap-12">
         {sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-20">
+          <section key={section.id} id={section.id}>
             <h2 className="text-2xl font-semibold tracking-tight text-dark">
               {section.title}
             </h2>

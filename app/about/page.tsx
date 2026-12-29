@@ -6,17 +6,16 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 import { Button } from "@/components/ui/Button";
-import { site } from "@/lib/data/site";
 import { authors } from "@/lib/data/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/about',
-  },
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us: AI, Software & Robotics Team in Kerala",
   description:
-    "Nex.ai bridges the gap between technology and real-world applications — building practical AI, automation, and software solutions, and STEM programs that make advanced technology accessible.",
-};
+    "Nex.ai Solutions LLP is a Malappuram, Kerala technology company making AI, automation, custom software, and STEM education practical and affordable.",
+  path: "/about",
+});
 
 const milestones = [
   {
@@ -79,6 +78,12 @@ function initials(name: string) {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -107,17 +112,17 @@ export default function AboutPage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} dark />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 About Nex.ai
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
                 Building the Technology Behind{" "}
                 <span className="animate-text-shimmer bg-gradient-to-r from-primary via-warning to-primary bg-clip-text text-transparent">
-                  Tomorrow's Businesses
+                  Tomorrow&apos;s Businesses
                 </span>
               </h1>
               <p className="mt-5 text-lg md:text-xl text-white/70 leading-relaxed font-normal">
-                We're a technology-driven team delivering practical AI, automation, and software — and making that same technology accessible to the next generation through STEM education.
+                We&apos;re a technology-driven team delivering practical AI, automation, and software — and making that same technology accessible to the next generation through STEM education.
               </p>
             </div>
           </RevealOnScroll>
@@ -175,7 +180,7 @@ export default function AboutPage() {
         <RevealOnScroll>
           <div className="grid gap-6 md:grid-cols-2 relative z-20">
             <div className="glass-panel-dark p-10 rounded-3xl transition-all duration-300 hover:border-white/20">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-primary">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-primary-light">
                 Our Mission
               </h2>
               <p className="mt-5 text-xl lg:text-2xl font-medium text-white leading-relaxed">
@@ -185,7 +190,7 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="glass-panel-dark p-10 rounded-3xl transition-all duration-300 hover:border-white/20">
-              <h2 className="text-sm font-bold uppercase tracking-widest text-primary">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-primary-light">
                 Our Vision
               </h2>
               <p className="mt-5 text-xl lg:text-2xl font-medium text-white leading-relaxed">
@@ -246,7 +251,7 @@ export default function AboutPage() {
                 <div
                   className="glass-panel-dark p-8 rounded-card h-full transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
                 >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-primary border border-white/10 mb-6">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white/5 text-primary-light border border-white/10 mb-6">
                     <value.icon size={26} strokeWidth={2} />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">{value.title}</h3>
@@ -289,7 +294,21 @@ export default function AboutPage() {
         </Section>
       )}
 
-
+      {/* Careers (linked from the footer as /about#careers) */}
+      <Section id="careers" variant="surface">
+        <RevealOnScroll>
+          <div className="max-w-2xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-dark">Careers</h2>
+            <p className="mt-4 text-lg text-dark/80 font-medium leading-relaxed">
+              Interested in working with us on software, AI, or robotics education? Send us a short
+              introduction and tell us what you&apos;d like to work on.
+            </p>
+            <Button href="/contact" variant="secondary" className="mt-8">
+              Introduce Yourself
+            </Button>
+          </div>
+        </RevealOnScroll>
+      </Section>
 
       <CTASection
         headline="Let's build the technology behind your next chapter."

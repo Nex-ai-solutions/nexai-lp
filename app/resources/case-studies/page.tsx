@@ -3,21 +3,28 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { ArticleCard } from "@/components/sections/ArticleCard";
 import { getArticlesByType } from "@/lib/data/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/resources/case-studies',
-  },
-  title: "Case Studies",
+export const metadata: Metadata = pageMetadata({
+  title: "Case Studies: AI Automation & Software Projects",
   description:
-    "Real client engagements, results, and technical breakdowns from Nex.ai's work in AI, automation, and software development.",
-};
+    "Read how Nex.ai approaches AI automation and software projects: the problem, the build, the rollout, and what changed afterwards.",
+  path: "/resources/case-studies",
+});
 
 export default function CaseStudiesPage() {
   const articles = getArticlesByType("case-study");
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+          { name: "Case Studies", path: "/resources/case-studies" },
+        ])}
+      />
       <PageHero
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -30,6 +37,7 @@ export default function CaseStudiesPage() {
       />
 
       <Section variant="light">
+        <h2 className="sr-only">All case studies</h2>
         {articles.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (

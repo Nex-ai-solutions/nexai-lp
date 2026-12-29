@@ -4,6 +4,8 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { ArticleCard } from "@/components/sections/ArticleCard";
 import { authors, getAuthor, getArticlesByAuthor } from "@/lib/data/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return authors.map((a) => ({ slug: a.slug }));
@@ -17,11 +19,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const author = getAuthor(slug);
   if (!author) return {};
-  return {
-    alternates: { canonical: `/resources/authors/${slug}` },
-    title: author.name,
-    description: author.bio,
-  };
+  return pageMetadata({
+    title: `${author.name}, ${author.role}`,
+    description: `${author.bio} Read articles by ${author.name}.`,
+    path: `/resources/authors/${slug}`,
+  });
 }
 
 export default async function AuthorPage({
@@ -37,6 +39,13 @@ export default async function AuthorPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+          { name: author.name, path: `/resources/authors/${author.slug}` },
+        ])}
+      />
       <PageHero
         breadcrumb={[
           { label: "Home", href: "/" },

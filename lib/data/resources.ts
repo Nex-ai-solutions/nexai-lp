@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+import { site } from "./site";
+import { ORGANIZATION_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
+
 export type ArticleType = "blog" | "guide" | "case-study" | "news";
 
 export type Author = {
@@ -32,6 +36,9 @@ export type Article = {
   slug: string;
   type: ArticleType;
   title: string;
+  /** Search title and description; fall back to `title` and `excerpt`. The layout appends "| Nex.ai". */
+  seoTitle?: string;
+  seoDescription?: string;
   excerpt: string;
   category: "AI & Automation" | "Software Development" | "Digital Growth" | "STEM Education" | "Company News";
   tags: string[];
@@ -47,6 +54,8 @@ export const articles: Article[] = [
     slug: "ai-automation-101-for-business-owners",
     type: "guide",
     title: "AI Automation 101 for Business Owners",
+    seoDescription:
+      "What AI automation actually does for a business, how to spot the repetitive tasks worth automating first, and how to expand from there. No jargon.",
     excerpt: "A practical, jargon-free introduction to what AI automation actually does for a business — and where to start.",
     category: "AI & Automation",
     tags: ["automation", "ai", "getting-started"],
@@ -65,6 +74,8 @@ export const articles: Article[] = [
     slug: "how-to-choose-a-software-development-partner",
     type: "guide",
     title: "How to Choose a Software Development Partner",
+    seoDescription:
+      "How to evaluate a custom software vendor beyond portfolio and price: post-launch support, source code ownership, scope pushback, and client references.",
     excerpt: "What to actually look for when evaluating a custom software vendor — beyond the portfolio and the pitch deck.",
     category: "Software Development",
     tags: ["software-development", "vendor-selection"],
@@ -83,6 +94,8 @@ export const articles: Article[] = [
     slug: "chatbot-use-cases-that-actually-save-time",
     type: "blog",
     title: "Chatbot Use Cases That Actually Save Time",
+    seoDescription:
+      "Why most business chatbots fail, and what works: narrow scopes such as order status, bookings, and FAQs, with a clean handoff to a human.",
     excerpt: "Most chatbot deployments fail to save anyone time. Here's what separates the ones that work.",
     category: "AI & Automation",
     tags: ["chatbots", "customer-support"],
@@ -99,6 +112,9 @@ export const articles: Article[] = [
     slug: "setting-up-a-school-robotics-lab",
     type: "guide",
     title: "Setting Up a School Robotics Lab: A Practical Checklist",
+    seoTitle: "How to Set Up a School Robotics Lab: Checklist",
+    seoDescription:
+      "A practical checklist for schools planning a robotics lab: curriculum before equipment, a phased Arduino to ROS2 path, instructor training, and demo days.",
     excerpt: "What schools actually need to budget, plan, and staff for before launching a robotics program.",
     category: "STEM Education",
     tags: ["robotics", "stem", "schools"],
@@ -116,13 +132,13 @@ export const articles: Article[] = [
     slug: "meridian-retail-case-study",
     type: "case-study",
     title: "How Meridian Retail Cut Inventory Reconciliation Time by 85%",
+    seoTitle: "Meridian Retail: Inventory Automation Case Study",
     excerpt: "An inside look at the automation system that replaced Meridian's nightly manual stock counts across 12 locations.",
     category: "AI & Automation",
     tags: ["retail", "computer-vision", "case-study"],
     authorSlug: "sana-farooqi",
     date: "2026-06-01",
     readTime: "7 min read",
-    relatedProjectSlug: "meridian-retail-inventory-automation",
     content: [
       "Meridian Retail Group ran nightly manual inventory reconciliation across 12 store locations — a process that consumed hours of staff time and produced frequent count errors that took days to trace back.",
       "We built a computer-vision-assisted stock count system integrated directly with their point-of-sale data, automatically flagging discrepancies as they occurred rather than at the end of each night.",
@@ -134,13 +150,13 @@ export const articles: Article[] = [
     slug: "lattice-works-mvp-case-study",
     type: "case-study",
     title: "Shipping a Seed-Stage MVP in 7 Weeks",
+    seoTitle: "Lattice Works Case Study: An MVP in 7 Weeks",
     excerpt: "How Lattice Works closed a $1.2M seed round on the back of a product built in under two months.",
     category: "Software Development",
     tags: ["startups", "mvp", "case-study"],
     authorSlug: "daniel-osei",
     date: "2026-05-25",
     readTime: "6 min read",
-    relatedProjectSlug: "lattice-works-mvp",
     content: [
       "Lattice Works came to us with eight weeks before a scheduled investor close and no in-house engineering team.",
       "We embedded as their full engineering function, cutting scope ruthlessly to the single workflow investors needed to see working — logistics matching between shippers and carriers — and deferring everything else.",
@@ -151,6 +167,9 @@ export const articles: Article[] = [
     slug: "nexai-launches-stem-partnership-program",
     type: "news",
     title: "Nex.ai Launches Expanded STEM Partnership Program for Schools",
+    seoTitle: "Expanded STEM Partnership Program for Schools",
+    seoDescription:
+      "The STEM Partnership Program has three tiers, Starter, Lab, and Advanced, so schools of any size can launch a robotics or AI learning track.",
     excerpt: "A new tiered program makes it easier for schools of any size to launch a robotics or AI learning track.",
     category: "Company News",
     tags: ["stem", "announcement"],
@@ -167,6 +186,7 @@ export const articles: Article[] = [
     slug: "nexai-expands-healthcare-practice",
     type: "news",
     title: "Nex.ai Expands Healthcare Technology Practice",
+    seoTitle: "A Dedicated Healthcare Technology Practice",
     excerpt: "Following the Northgate Health Partners engagement, Nex.ai is formalizing a dedicated healthcare technology practice.",
     category: "Company News",
     tags: ["healthcare", "announcement"],
@@ -200,4 +220,45 @@ export function getRelatedArticles(article: Article, count = 3) {
   return articles
     .filter((a) => a.slug !== article.slug && a.category === article.category)
     .slice(0, count);
+}
+
+/** Guides and blog posts for a set of solutions. Article categories match `Solution.shortName`. */
+export function getGuidesForSolutions(solutionShortNames: string[], count = 3) {
+  return articles
+    .filter(
+      (a) => (a.type === "guide" || a.type === "blog") && solutionShortNames.includes(a.category)
+    )
+    .slice(0, count);
+}
+
+export function articleMetadata(article: Article, path: string): Metadata {
+  return pageMetadata({
+    title: article.seoTitle ?? article.title,
+    description: article.seoDescription ?? article.excerpt,
+    path,
+    article: {
+      publishedTime: article.date,
+      authors: [absoluteUrl(`/resources/authors/${article.authorSlug}`)],
+    },
+  });
+}
+
+export function articleJsonLd(article: Article, path: string) {
+  const author = getAuthor(article.authorSlug);
+  return {
+    "@context": "https://schema.org",
+    "@type": article.type === "blog" ? "BlogPosting" : "Article",
+    headline: article.title,
+    description: article.excerpt,
+    datePublished: article.date,
+    articleSection: article.category,
+    image: absoluteUrl("/assets/brand/og-preview.jpg"),
+    mainEntityOfPage: absoluteUrl(path),
+    author: author && {
+      "@type": "Person",
+      name: author.name,
+      url: absoluteUrl(`/resources/authors/${author.slug}`),
+    },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: site.legalName },
+  };
 }

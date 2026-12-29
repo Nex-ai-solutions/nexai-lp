@@ -1,13 +1,14 @@
 import { Metadata } from "next";
 import { site } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/privacy-policy',
-  },
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: `Privacy Policy for ${site.legalName}. Learn how we collect, use, and protect your information.`,
-};
+  description:
+    "How Nex.ai Solutions LLP collects, uses, shares, and protects your personal information, including cookies, Meta platforms, and your rights.",
+  path: "/privacy-policy",
+});
 
 interface Subsection {
   subtitle?: string;
@@ -224,6 +225,12 @@ const sections: SectionItem[] = [
 export default function PrivacyPolicyPage() {
   return (
     <div className="mx-auto max-w-4xl px-6 py-16 md:py-24">
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy-policy" },
+        ])}
+      />
       <div className="border-b border-border pb-8">
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-dark">
           Privacy Policy
@@ -239,7 +246,7 @@ export default function PrivacyPolicyPage() {
 
       <div className="mt-12 flex flex-col gap-12">
         {sections.map((section) => (
-          <section key={section.id} id={section.id} className="scroll-mt-20">
+          <section key={section.id} id={section.id}>
             <h2 className="text-2xl font-semibold tracking-tight text-dark">
               {section.title}
             </h2>

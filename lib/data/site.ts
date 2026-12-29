@@ -1,3 +1,11 @@
+const postalAddress = {
+  streetAddress: "Paravath Arcade, Varangode",
+  addressLocality: "Malappuram",
+  addressRegion: "Kerala",
+  postalCode: "676519",
+  addressCountry: "IN",
+};
+
 export const site = {
   name: "Nex.ai",
   legalName: "Nex.ai Solutions LLP",
@@ -7,13 +15,18 @@ export const site = {
   url: "https://thenex.ai",
   email: "info@thenex.ai",
   phone: "+919605900073",
+  phoneDisplay: "+91 96059 00073",
+  /** Number in wa.me format: country code, digits only. */
+  whatsapp: "919605900073",
   workingHours: "Monday–Friday, 9:00 AM–5:00 PM",
-  address: "Remote-first · Serving clients worldwide",
+  address: `${postalAddress.streetAddress}, ${postalAddress.addressLocality}, ${postalAddress.addressRegion} ${postalAddress.postalCode}, India · Clients also served remotely`,
+  postalAddress,
+  /** Pin of the Google Maps listing that mapUrl opens. */
+  geo: { latitude: 11.0554344, longitude: 76.0817197 },
+  mapUrl: "https://maps.app.goo.gl/Sjugj16tYzDNCSfk6",
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/nexaisolutionsllp" },
-    { label: "X", href: "https://x.com" },
     { label: "Instagram", href: "https://www.instagram.com/thenex.ai" },
-    { label: "YouTube", href: "https://youtube.com" },
   ],
 };
 

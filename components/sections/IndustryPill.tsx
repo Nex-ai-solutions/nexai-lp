@@ -8,13 +8,9 @@ export function IndustryPillRow({
   dark?: boolean;
 }) {
   return (
-    <div className="flex flex-wrap justify-center gap-4 md:gap-6 py-8 px-4">
-      {industries.map((industry, i) => (
-        <div 
-          key={industry.slug} 
-          className="animate-float" 
-          style={{ animationDelay: `${i * 150}ms` }}
-        >
+    <ul className="flex flex-wrap justify-center gap-4 md:gap-6 py-8 px-4">
+      {industries.map((industry) => (
+        <li key={industry.slug}>
           <Link
             href={`/industries/${industry.slug}`}
             className={`relative flex items-center justify-center overflow-hidden rounded-full px-6 py-3.5 text-sm md:text-base font-medium transition-all duration-300 group ${
@@ -38,8 +34,8 @@ export function IndustryPillRow({
               {industry.name}
             </span>
           </Link>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

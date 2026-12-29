@@ -1,0 +1,23 @@
+# Nex.ai Solutions LLP
+
+> Technology company in Malappuram, Kerala, India. It builds AI automation, custom software, and digital growth systems for businesses, and sets up robotics labs and STEM programs for schools.
+
+Office: Paravath Arcade, Varangode, Malappuram, Kerala 676519, India. Clients are also served remotely.
+Hours: Monday to Friday, 9:00 AM to 5:00 PM.
+Email: info@thenex.ai
+Phone and WhatsApp: +91 96059 00073
+
+## Solutions
+
+- [Software & App Development](https://thenex.ai/solutions/software-development): custom software, school ERP systems, mobile apps, and e-commerce websites
+- [AI & Automation](https://thenex.ai/solutions/ai-automation): AI chatbots, WhatsApp automation, workflow automation, computer vision, and IoT monitoring
+- [Digital Growth](https://thenex.ai/solutions/digital-growth): digital marketing, social media management, branding, and business websites
+- [STEM Education](https://thenex.ai/solutions/stem-education): school robotics labs, STEM programs, and Arduino, Raspberry Pi, Python, and ROS2 learning
+
+## Company
+
+- [About](https://thenex.ai/about)
+- [Industries](https://thenex.ai/industries)
+- [Projects](https://thenex.ai/projects)
+- [Resources](https://thenex.ai/resources)
+- [Contact](https://thenex.ai/contact)

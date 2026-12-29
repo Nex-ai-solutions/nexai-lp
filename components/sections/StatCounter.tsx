@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+const DURATION_MS = 1400;
+
 export function StatCounter({
   value,
   suffix = "",
@@ -14,39 +16,41 @@ export function StatCounter({
   dark?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [count, setCount] = useState(0);
+  // Starts finished, so the server HTML holds the real number and not 0.
+  const [progress, setProgress] = useState(1);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
 
-        const duration = 1400;
-        const start = performance.now();
-
-        function tick(now: number) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setCount(Math.round(eased * value));
-          if (progress < 1) requestAnimationFrame(tick);
-        }
-
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.3 }
-    );
+      const start = performance.now();
+      const tick = (now: number) => {
+        const next = Math.min(Math.max((now - start) / DURATION_MS, 0), 1);
+        setProgress(next);
+        if (next < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    });
 
     observer.observe(node);
-    return () => observer.disconnect();
-  }, [value]);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const count = Math.round((1 - Math.pow(1 - progress, 3)) * value);
 
   return (
     <div ref={ref}>
-      <div className={`text-4xl md:text-5xl font-semibold tracking-tight ${dark ? "bg-gradient-to-br from-warning to-primary bg-clip-text text-transparent" : "text-dark"}`}>
+      <div className={`text-4xl md:text-5xl font-semibold tracking-tight tabular-nums ${dark ? "bg-gradient-to-br from-warning to-primary bg-clip-text text-transparent" : "text-dark"}`}>
         {count}
         {suffix}
       </div>

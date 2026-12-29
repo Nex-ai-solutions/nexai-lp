@@ -6,6 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { CTASection } from "@/components/sections/CTASection";
 import { ProjectCard } from "@/components/sections/ProjectCard";
+import { ArticleCard } from "@/components/sections/ArticleCard";
 import { TestimonialCard } from "@/components/sections/TestimonialCard";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
@@ -14,7 +15,10 @@ import { Button } from "@/components/ui/Button";
 import { industries, getIndustry } from "@/lib/data/industries";
 import { getSolution } from "@/lib/data/solutions";
 import { getProjectsByIndustry } from "@/lib/data/projects";
+import { getGuidesForSolutions } from "@/lib/data/resources";
 import { testimonials } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return industries.map((i) => ({ slug: i.slug }));
@@ -28,7 +32,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const industry = getIndustry(slug);
   if (!industry) return {};
-  return { alternates: { canonical: `/industries/${slug}` }, title: industry.seoTitle, description: industry.seoDescription };
+  return pageMetadata({
+    title: industry.seoTitle,
+    description: industry.seoDescription,
+    path: `/industries/${slug}`,
+  });
 }
 
 export default async function IndustryPage({
@@ -44,10 +52,19 @@ export default async function IndustryPage({
     .map(getSolution)
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
   const relatedProjects = getProjectsByIndustry(industry.slug).slice(0, 3);
+  const guides = getGuidesForSolutions(relatedSolutions.map((s) => s.shortName));
   const testimonial = testimonials[industries.findIndex((i) => i.slug === industry.slug) % testimonials.length];
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Industries", path: "/industries" },
+          { name: industry.name, path: `/industries/${industry.slug}` },
+        ])}
+      />
+      <JsonLd data={faqJsonLd(industry.faqs)} />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -83,7 +100,7 @@ export default async function IndustryPage({
           />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 {industry.name}
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -168,9 +185,9 @@ export default async function IndustryPage({
                   href={`/solutions/${s.slug}`}
                   className="group block glass-panel-dark p-8 rounded-card transition-all duration-300 hover:border-white/30"
                 >
-                  <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{s.shortName}</h3>
+                  <h3 className="text-xl font-bold text-white group-hover:text-primary-light transition-colors">{s.shortName}</h3>
                   <p className="mt-3 text-sm text-white/70 leading-relaxed font-medium">{s.heroSubhead}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary">
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-primary-light">
                     Learn more
                     <ArrowRight size={16} className="transition-transform group-hover:translate-x-1.5" />
                   </span>
@@ -217,6 +234,17 @@ export default async function IndustryPage({
           </div>
         </RevealOnScroll>
       </Section>
+
+      {guides.length > 0 && (
+        <Section variant="light">
+          <h2 className="text-3xl font-bold tracking-tight text-dark mb-10">Related Guides</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((article) => (
+              <ArticleCard key={article.slug} article={article} />
+            ))}
+          </div>
+        </Section>
+      )}
 
       <CTASection headline={industry.ctaLabel} primaryLabel="Book a Consultation" />
     </>

@@ -1,0 +1,12 @@
+# Local settings for the contact and newsletter forms.
+# Copy to .dev.vars for `npm run preview`, or to .env.local for `npm run dev`.
+# Never commit the copy. In production, set each one with: npx wrangler secret put NAME
+
+# API key from https://resend.com/api-keys (sending access is enough)
+RESEND_API_KEY=
+
+# Sender address on a domain verified in Resend, e.g. Nex.ai Website <website@thenex.ai>
+CONTACT_FROM_EMAIL=
+
+# Optional: inbox that receives enquiries. Defaults to the address in lib/data/site.ts
+CONTACT_TO_EMAIL=

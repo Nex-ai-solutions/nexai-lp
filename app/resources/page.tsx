@@ -6,15 +6,15 @@ import { Badge } from "@/components/ui/Badge";
 import { ArticleCard, typePath } from "@/components/sections/ArticleCard";
 import { NewsletterForm } from "@/components/sections/NewsletterForm";
 import { articles, getArticlesByType, getAuthor, ArticleType } from "@/lib/data/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/resources',
-  },
-  title: "Resources",
+export const metadata: Metadata = pageMetadata({
+  title: "Guides & Articles on AI, Software & STEM",
   description:
-    "Guides, blog posts, case studies, and news from Nex.ai — practical thinking on AI, automation, software development, and STEM education.",
-};
+    "Practical guides, blog posts, case studies, and news from Nex.ai on AI automation, choosing software partners, and school robotics labs.",
+  path: "/resources",
+});
 
 const categories: { type: ArticleType; label: string; description: string }[] = [
   { type: "blog", label: "Blog", description: "Short, practical reads and perspectives." },
@@ -31,6 +31,12 @@ export default function ResourcesPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+        ])}
+      />
       <PageHero
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Resources" }]}
         eyebrow="Resources"
@@ -80,7 +86,7 @@ export default function ResourcesPage() {
                 href={`/resources/${typePath(cat.type)}`}
                 className="hidden sm:inline-block text-sm font-medium text-primary hover:underline whitespace-nowrap"
               >
-                View all →
+                View all {cat.label.toLowerCase()} →
               </Link>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -106,7 +112,7 @@ export default function ResourcesPage() {
             Stay ahead of the curve
           </h2>
           <p className="mt-3 text-white/70">
-            Get our latest guides, case studies, and product news delivered to your inbox.
+            Ask to join our list for guides, case studies, and product news by email.
           </p>
           <div className="mt-6 flex justify-center">
             <NewsletterForm dark />

@@ -6,19 +6,25 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { solutions } from "@/lib/data/solutions";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/solutions',
-  },
-  title: "Solutions",
+export const metadata: Metadata = pageMetadata({
+  title: "Solutions: AI Automation, Software, Growth & STEM",
   description:
-    "Software development, AI & automation, digital growth, and STEM education solutions from Nex.ai.",
-};
+    "Explore Nex.ai solutions: custom software and apps, AI chatbots and automation, branding and digital marketing, and school robotics labs.",
+  path: "/solutions",
+});
 
 export default function SolutionsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Solutions", path: "/solutions" },
+        ])}
+      />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -47,7 +53,7 @@ export default function SolutionsPage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Solutions" }]} dark />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 Our Solutions
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -70,6 +76,7 @@ export default function SolutionsPage() {
         <div className="absolute top-0 left-1/4 -translate-x-1/2 w-[1000px] h-[800px] bg-[#ff0044]/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
         <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[800px] h-[600px] bg-[#c70039]/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
 
+        <h2 className="sr-only">What we offer</h2>
         <div className="grid gap-8 md:grid-cols-2 relative z-10">
           {solutions.map((solution, i) => (
             <RevealOnScroll key={solution.slug} delay={i * 100}>

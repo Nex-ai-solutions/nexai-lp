@@ -15,7 +15,7 @@ export function Breadcrumb({
         }`}
       >
         {items.map((item, i) => (
-          <li key={item.label} className="flex items-center gap-2">
+          <li key={`${i}-${item.label}`} className="flex items-center gap-2">
             {i > 0 && <span aria-hidden="true" className={dark ? "text-white/60 font-normal" : ""}>/</span>}
             {item.href ? (
               <Link
@@ -25,7 +25,12 @@ export function Breadcrumb({
                 {item.label}
               </Link>
             ) : (
-              <span className={dark ? "text-white font-semibold" : "text-dark"}>{item.label}</span>
+              <span
+                aria-current={i === items.length - 1 ? "page" : undefined}
+                className={dark ? "text-white font-semibold" : "text-dark"}
+              >
+                {item.label}
+              </span>
             )}
           </li>
         ))}

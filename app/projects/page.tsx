@@ -6,19 +6,25 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
 import { projects } from "@/lib/data/projects";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/projects',
-  },
-  title: "Projects",
+export const metadata: Metadata = pageMetadata({
+  title: "Projects: AI, Software & Branding Case Studies",
   description:
-    "A portfolio of software, AI & automation, and digital growth work Nex.ai has delivered for startups, schools, and growing businesses.",
-};
+    "See Nex.ai projects: AI voice agents and CRM automation for a hotel, an offline school voting platform, and branding for a fashion design school.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+        ])}
+      />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -47,7 +53,7 @@ export default function ProjectsPage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Projects" }]} dark />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 Our Work
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -71,6 +77,7 @@ export default function ProjectsPage() {
         <div className="absolute bottom-0 right-1/4 translate-x-1/2 w-[800px] h-[600px] bg-[#c70039]/10 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
 
         <RevealOnScroll>
+          <h2 className="sr-only">All projects</h2>
           <div className="relative z-10">
             <ProjectsGrid projects={projects} />
           </div>

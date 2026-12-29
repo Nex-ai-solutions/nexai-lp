@@ -1,5 +1,4 @@
-import { Metadata } from "next";
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, MessageCircle } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
@@ -7,16 +6,17 @@ import { Button } from "@/components/ui/Button";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
 import { RevealOnScroll } from "@/components/sections/RevealOnScroll";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
+import { mailtoUrl, whatsappUrl } from "@/lib/contact";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/contact',
-  },
+export const metadata = pageMetadata({
   title: "Contact",
   description:
-    "Get in touch with Nex.ai about software development, AI & automation, digital growth, or STEM education — or book a call directly.",
-};
+    "Contact Nex.ai in Malappuram, Kerala about software development, AI and automation, digital growth or STEM education. Send a message, email or WhatsApp us.",
+  path: "/contact",
+});
 
 const faqs = [
   {
@@ -54,6 +54,16 @@ const faqs = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          faqJsonLd(faqs),
+        ]}
+      />
+
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[50vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -82,7 +92,7 @@ export default function ContactPage() {
           <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact" }]} dark />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-white mb-4">
                 Get In Touch
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -123,11 +133,20 @@ export default function ContactPage() {
               <div className="rounded-card border border-border bg-white p-8 md:p-10 shadow-card h-full flex flex-col justify-between">
                 <div>
                   <p className="text-text-secondary leading-relaxed text-base">
-                    If you&apos;d rather skip the form and talk through your project directly, reach out and we&apos;ll find a time that works. Email gets you the fastest response from our core team.
+                    If you&apos;d rather skip the form and talk through your project directly, email us or message us on WhatsApp and we&apos;ll find a time that works.
                   </p>
-                  <div className="mt-8">
-                    <Button href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`} size="lg" className="w-full sm:w-auto">
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Button href={mailtoUrl("Book a call")} size="lg" className="w-full sm:w-auto">
                       Email Us to Book a Call
+                    </Button>
+                    <Button
+                      href={whatsappUrl("Hi Nex.ai, I'd like to talk about a project.")}
+                      variant="secondary"
+                      size="lg"
+                      className="w-full sm:w-auto"
+                    >
+                      <MessageCircle size={18} aria-hidden="true" />
+                      Chat on WhatsApp
                     </Button>
                   </div>
                 </div>
@@ -167,7 +186,7 @@ export default function ContactPage() {
 
         <RevealOnScroll>
           <div className="text-center max-w-2xl mx-auto mb-16 relative z-10">
-            <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+            <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-white mb-4">
               FAQ
             </span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white drop-shadow-md">
@@ -188,6 +207,7 @@ export default function ContactPage() {
         {/* Smooth Magenta Overlays */}
         <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[#ff0044]/10 to-transparent -z-10 pointer-events-none"></div>
 
+        <h2 className="sr-only">Location and contact details</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-5xl mx-auto relative z-20">
           <RevealOnScroll delay={0}>
             <div className="rounded-card border border-border bg-white p-6 md:p-8 shadow-card h-full flex flex-col justify-between hover:shadow-card-hover transition-all">
@@ -199,6 +219,14 @@ export default function ContactPage() {
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed font-medium">
                   {site.address}
                 </p>
+                <a
+                  href={site.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-block text-sm font-medium text-dark underline underline-offset-4 hover:text-primary transition-colors"
+                >
+                  View on map
+                </a>
               </div>
             </div>
           </RevealOnScroll>
@@ -225,7 +253,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="font-bold text-lg text-dark">Email</h3>
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed font-medium">
-                  <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${site.email}`} target="_blank" className="hover:text-primary transition-colors">
+                  <a href={mailtoUrl()} className="break-words hover:text-primary transition-colors">
                     {site.email}
                   </a>
                 </p>
@@ -242,7 +270,7 @@ export default function ContactPage() {
                 <h3 className="font-bold text-lg text-dark">Phone</h3>
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed font-medium">
                   <a href={`tel:${site.phone}`} className="hover:text-primary transition-colors">
-                    {site.phone}
+                    {site.phoneDisplay}
                   </a>
                 </p>
               </div>

@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #2d2a2b;
+  --primary-text: #b81942;
 }
 
 @theme inline {
@@ -11,6 +12,10 @@
 
   --color-primary: #df1f4f;
   --color-primary-dark: #b81942;
+  /* Primary for text on #0a0a0c: 5.6:1, where --color-primary is 4.2:1. */
+  --color-primary-light: #f0496f;
+  /* Small primary text on tinted backgrounds. Follows .tone-light and .tone-dark. */
+  --color-primary-text: var(--primary-text);
   --color-dark: #2d2a2b;
   --color-bg: #ffffff;
   --color-surface: #f7f7f8;
@@ -37,6 +42,16 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps anchor targets clear of the sticky header. */
+  scroll-padding-top: 5.5rem;
+}
+
+.tone-light {
+  --primary-text: #b81942;
+}
+
+.tone-dark {
+  --primary-text: #f0496f;
 }
 
 body {
@@ -53,17 +68,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 @keyframes fade-up {
@@ -92,18 +96,6 @@ body {
   100% { transform: translateX(-50%); }
 }
 
-@keyframes gradient-bg {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
-}
-
 @keyframes blob {
   0% { transform: translate(0px, 0px) scale(1); }
   33% { transform: translate(30px, -50px) scale(1.1); }
@@ -124,16 +116,12 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 40s linear infinite !important;
+  animation: marquee 40s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused !important;
-}
-
-.animate-gradient-bg {
-  background-size: 200% 200%;
-  animation: gradient-bg 12s ease infinite;
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
 }
 
 @keyframes float-smooth {
@@ -159,18 +147,13 @@ body {
 }
 
 .animate-levitate {
-  animation: float-smooth 5.5s ease-in-out infinite !important;
+  animation: float-smooth 5.5s ease-in-out infinite;
   will-change: transform;
 }
 
 .animate-shadow-pulse {
-  animation: shadow-smooth 5.5s ease-in-out infinite !important;
+  animation: shadow-smooth 5.5s ease-in-out infinite;
   will-change: transform, opacity;
-}
-
-.animate-float-hero {
-  animation: float-smooth 5.5s ease-in-out infinite !important;
-  will-change: transform;
 }
 
 .animate-blob {
@@ -197,21 +180,45 @@ body {
   box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
-.hover-lift {
-  transition: transform 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-4px);
-}
-
-.hover-glow:hover {
-  opacity: 0.95;
-}
-
 .bg-grid {
   background-size: 40px 40px;
   background-image: linear-gradient(to right, rgba(223, 31, 79, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(223, 31, 79, 0.06) 1px, transparent 1px);
 }
 
+/* Set by RevealOnScroll, and only on content that is still below the fold. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(2rem);
+}
+
+[data-reveal="visible"] {
+  transition-property: opacity, transform;
+  transition-duration: 1s;
+  transition-delay: var(--reveal-delay, 0ms);
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media print {
+  [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* The strip no longer moves, so let the user scroll it. */
+  .animate-marquee {
+    width: 100%;
+    overflow-x: auto;
+  }
+}

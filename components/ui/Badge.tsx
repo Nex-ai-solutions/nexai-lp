@@ -7,7 +7,7 @@ export function Badge({
 }) {
   const toneClasses =
     tone === "primary"
-      ? "bg-primary/10 text-primary"
+      ? "bg-primary/10 text-primary-text"
       : "bg-surface-alt text-text-secondary";
 
   return (

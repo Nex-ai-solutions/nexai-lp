@@ -16,8 +16,8 @@ export const industries: Industry[] = [
   {
     slug: "education",
     name: "Education",
-    seoTitle: "Technology Solutions for Education | Nex.ai",
-    seoDescription: "ERP systems and STEM programs built for schools and educational institutions by Nex.ai.",
+    seoTitle: "School ERP Software & STEM Programs for Education",
+    seoDescription: "School ERP for admissions, attendance, and fees, plus robotics labs and hands-on STEM programs, for single-campus schools and multi-branch institutions.",
     heroHeadline: "Technology Solutions for Education",
     heroSubhead: "ERP systems, digital operations, and hands-on STEM programs built for schools and institutions.",
     challenges: [
@@ -52,8 +52,8 @@ export const industries: Industry[] = [
   {
     slug: "startups",
     name: "Startups",
-    seoTitle: "Technology Solutions for Startups | Nex.ai",
-    seoDescription: "MVP development and lean automation for seed-to-growth stage startups, delivered by Nex.ai.",
+    seoTitle: "MVP Development & Automation for Startups",
+    seoDescription: "Scoped MVP builds, embedded engineering, and lean automation for startup founders who need to launch within a fixed runway or funding deadline.",
     heroHeadline: "Technology Solutions for Startups",
     heroSubhead: "MVP builds and lean automation for founders who need to move fast without cutting corners.",
     challenges: [
@@ -88,8 +88,8 @@ export const industries: Industry[] = [
   {
     slug: "small-business",
     name: "Small Business",
-    seoTitle: "Technology Solutions for Small Business | Nex.ai",
-    seoDescription: "Affordable automation and digital tools for small businesses, delivered by Nex.ai.",
+    seoTitle: "AI Automation & Digital Tools for Small Business",
+    seoDescription: "Affordable WhatsApp and chatbot automation, workflow tools, and digital marketing for small businesses without a dedicated technical team.",
     heroHeadline: "Technology Solutions for Small Business",
     heroSubhead: "Affordable automation and digital tools sized for teams without a dedicated tech department.",
     challenges: [
@@ -124,8 +124,8 @@ export const industries: Industry[] = [
   {
     slug: "healthcare",
     name: "Healthcare",
-    seoTitle: "Technology Solutions for Healthcare | Nex.ai",
-    seoDescription: "Patient management and automation software built with compliance in mind by Nex.ai.",
+    seoTitle: "Healthcare Software & Clinic Automation",
+    seoDescription: "Patient portals, appointment reminders, and administrative automation for clinics, designed around encrypted, access-controlled data handling.",
     heroHeadline: "Technology Solutions for Healthcare",
     heroSubhead: "Patient management and administrative automation, built with data security front of mind.",
     challenges: [
@@ -160,8 +160,8 @@ export const industries: Industry[] = [
   {
     slug: "retail",
     name: "Retail",
-    seoTitle: "Technology Solutions for Retail | Nex.ai",
-    seoDescription: "E-commerce, inventory automation, and customer engagement systems built by Nex.ai for retail.",
+    seoTitle: "Retail Software, E-Commerce & Inventory Automation",
+    seoDescription: "E-commerce platforms, inventory automation, POS integration, and AI chatbots that connect online and in-store operations for growing retailers.",
     heroHeadline: "Technology Solutions for Retail",
     heroSubhead: "E-commerce, inventory automation, and customer engagement systems for growing retail operations.",
     challenges: [
@@ -196,8 +196,8 @@ export const industries: Industry[] = [
   {
     slug: "construction",
     name: "Construction",
-    seoTitle: "Technology Solutions for Construction | Nex.ai",
-    seoDescription: "IoT monitoring and project tracking systems built by Nex.ai for construction operations.",
+    seoTitle: "Construction IoT Monitoring & Project Tracking",
+    seoDescription: "IoT equipment monitoring, automated safety alerts, and digital project and resource tracking for construction teams running one or more active sites.",
     heroHeadline: "Technology Solutions for Construction",
     heroSubhead: "IoT monitoring, project tracking, and safety systems for active job sites.",
     challenges: [

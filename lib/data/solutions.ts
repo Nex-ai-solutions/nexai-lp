@@ -51,9 +51,9 @@ export const solutions: Solution[] = [
     slug: "software-development",
     name: "Software & App Development",
     shortName: "Software Development",
-    seoTitle: "Custom Software Development Company | Nex.ai",
+    seoTitle: "Custom Software Development Company in Kerala",
     seoDescription:
-      "Custom software, ERP, mobile apps, and e-commerce platforms built by Nex.ai — practical engineering for businesses and schools.",
+      "Custom software, school ERP, mobile apps, and e-commerce platforms for startups, small businesses, and schools, from Nex.ai in Malappuram, Kerala.",
     keyword: "custom software development company",
     heroHeadline: "Software Built Around How Your Business Actually Runs",
     heroSubhead:
@@ -121,9 +121,9 @@ export const solutions: Solution[] = [
     slug: "ai-automation",
     name: "AI & Automation",
     shortName: "AI & Automation",
-    seoTitle: "Business AI Automation Services | Nex.ai",
+    seoTitle: "AI Automation & Chatbot Services for Business",
     seoDescription:
-      "AI chatbots, workflow automation, computer vision, and IoT monitoring built by Nex.ai to cut manual work out of your business.",
+      "AI chatbots, WhatsApp and workflow automation, computer vision, and IoT monitoring that cut repetitive work, built around the tools you already use.",
     keyword: "business AI automation services",
     heroHeadline: "AI & Automation That Cuts Manual Work, Not Corners",
     heroSubhead:
@@ -192,9 +192,9 @@ export const solutions: Solution[] = [
     slug: "digital-growth",
     name: "Digital Growth",
     shortName: "Digital Growth",
-    seoTitle: "Digital Branding & Marketing for Technology-Driven Businesses | Nex.ai",
+    seoTitle: "Digital Marketing & Branding Services in Kerala",
     seoDescription:
-      "Branding, digital marketing, and portfolio websites from Nex.ai — growth support built by the same team that builds your product.",
+      "Branding, logo design, social media management, digital marketing, and business websites from the same Nex.ai team that builds your software.",
     keyword: "digital branding and marketing agency",
     heroHeadline: "Digital Growth Built By the Team That Builds Your Product",
     heroSubhead:
@@ -259,9 +259,9 @@ export const solutions: Solution[] = [
     slug: "stem-education",
     name: "STEM Education",
     shortName: "STEM Education",
-    seoTitle: "Robotics & STEM Education Programs for Schools | Nex.ai",
+    seoTitle: "Robotics Labs & STEM Programs for Schools",
     seoDescription:
-      "Robotics labs, AI learning, and project-based STEM programs delivered by Nex.ai's team of practicing technologists.",
+      "School robotics lab setup, AI learning, and project-based STEM programs with Arduino, Raspberry Pi, Python, and ROS2, including instructor training.",
     keyword: "robotics and STEM education programs for schools",
     heroHeadline: "STEM Education Taught By People Who Build This for a Living",
     heroSubhead:

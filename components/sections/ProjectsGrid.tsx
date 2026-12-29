@@ -18,8 +18,8 @@ function FilterRow({
   onChange: (value: string) => void;
 }) {
   return (
-    <div>
-      <span className="block text-xs font-medium uppercase tracking-wide text-text-secondary mb-3">
+    <div role="group" aria-label={`Filter by ${label.toLowerCase()}`}>
+      <span aria-hidden="true" className="block text-xs font-medium uppercase tracking-wide text-text-secondary mb-3">
         {label}
       </span>
       <div className="flex flex-wrap gap-2">
@@ -29,6 +29,7 @@ function FilterRow({
             <button
               key={option}
               type="button"
+              aria-pressed={isActive}
               onClick={() => onChange(option)}
               className={`inline-flex items-center rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 border ${
                 isActive
@@ -84,6 +85,11 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           onChange={setIndustry}
         />
       </div>
+
+      <h2 className="sr-only">Project list</h2>
+      <p role="status" className="sr-only">
+        {`${filtered.length} of ${projects.length} projects shown`}
+      </p>
 
       {filtered.length > 0 ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

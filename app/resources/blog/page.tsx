@@ -3,21 +3,28 @@ import { PageHero } from "@/components/sections/PageHero";
 import { Section } from "@/components/ui/Section";
 import { ArticleCard } from "@/components/sections/ArticleCard";
 import { getArticlesByType } from "@/lib/data/resources";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/resources/blog',
-  },
-  title: "Blog",
+export const metadata: Metadata = pageMetadata({
+  title: "Blog: AI, Automation & Software Insights",
   description:
-    "Perspectives on AI, automation, software development, and STEM education from the Nex.ai team.",
-};
+    "Short, practical articles from the Nex.ai team on AI chatbots, business automation, custom software, and technology strategy.",
+  path: "/resources/blog",
+});
 
 export default function BlogPage() {
   const articles = getArticlesByType("blog");
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Resources", path: "/resources" },
+          { name: "Blog", path: "/resources/blog" },
+        ])}
+      />
       <PageHero
         breadcrumb={[
           { label: "Home", href: "/" },
@@ -30,6 +37,7 @@ export default function BlogPage() {
       />
 
       <Section variant="light">
+        <h2 className="sr-only">All posts</h2>
         {articles.length > 0 ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {articles.map((article) => (

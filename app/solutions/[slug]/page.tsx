@@ -8,6 +8,7 @@ import { CTASection } from "@/components/sections/CTASection";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { TestimonialCard } from "@/components/sections/TestimonialCard";
 import { IndustryPillRow } from "@/components/sections/IndustryPill";
+import { ArticleCard } from "@/components/sections/ArticleCard";
 import { Badge } from "@/components/ui/Badge";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { MouseGlow } from "@/components/ui/MouseGlow";
@@ -16,7 +17,10 @@ import { Button } from "@/components/ui/Button";
 import { solutions, getSolution, process } from "@/lib/data/solutions";
 import { getIndustry } from "@/lib/data/industries";
 import { getProjectsBySolution } from "@/lib/data/projects";
+import { getGuidesForSolutions } from "@/lib/data/resources";
 import { testimonials } from "@/lib/data/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { ORGANIZATION_ID, absoluteUrl, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return solutions.map((s) => ({ slug: s.slug }));
@@ -30,11 +34,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const solution = getSolution(slug);
   if (!solution) return {};
-  return {
-    alternates: { canonical: `/solutions/${slug}` },
+  return pageMetadata({
     title: solution.seoTitle,
     description: solution.seoDescription,
-  };
+    path: `/solutions/${slug}`,
+  });
 }
 
 export default async function SolutionPage({
@@ -50,9 +54,39 @@ export default async function SolutionPage({
     .map(getIndustry)
     .filter((i): i is NonNullable<typeof i> => Boolean(i));
   const caseStudies = getProjectsBySolution(solution.slug).slice(0, 3);
+  const guides = getGuidesForSolutions([solution.shortName]);
+  const path = `/solutions/${solution.slug}`;
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Solutions", path: "/solutions" },
+          { name: solution.shortName, path: path },
+        ])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": `${absoluteUrl(path)}#service`,
+          name: solution.name,
+          serviceType: solution.shortName,
+          description: solution.seoDescription,
+          url: absoluteUrl(path),
+          provider: { "@id": ORGANIZATION_ID },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: `${solution.shortName} services`,
+            itemListElement: solution.services.map((s) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: s.name, description: s.description },
+            })),
+          },
+        }}
+      />
+      <JsonLd data={faqJsonLd(solution.faqs)} />
       {/* Hero (Dark Floating Top Layer) */}
       <section className="relative overflow-hidden border-b border-white/5 min-h-[55vh] flex items-center bg-[#0a0a0c] z-20 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8)] py-16 md:py-24">
         {/* Animated Background Blobs */}
@@ -88,7 +122,7 @@ export default async function SolutionPage({
           />
           <RevealOnScroll>
             <div className="max-w-3xl mt-4">
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">
                 {solution.shortName}
               </span>
               <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
@@ -183,7 +217,7 @@ export default async function SolutionPage({
           <div className="grid gap-5 md:grid-cols-2 relative z-20">
             {solution.benefits.map((b) => (
               <div key={b} className="glass-panel-dark p-5 rounded-xl flex items-start gap-4">
-                <CheckCircle2 size={24} className="text-primary shrink-0 mt-0.5" strokeWidth={2} />
+                <CheckCircle2 size={24} className="text-primary-light shrink-0 mt-0.5" strokeWidth={2} />
                 <p className="text-white font-medium text-base leading-relaxed">{b}</p>
               </div>
             ))}
@@ -272,6 +306,17 @@ export default async function SolutionPage({
           </div>
         </RevealOnScroll>
       </Section>
+
+      {guides.length > 0 && (
+        <Section variant="light">
+          <h2 className="text-3xl font-bold tracking-tight text-dark mb-10">Related Guides</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {guides.map((article) => (
+              <ArticleCard key={article.slug} article={article} />
+            ))}
+          </div>
+        </Section>
+      )}
 
       <CTASection headline={solution.ctaHeadline} primaryLabel={solution.ctaLabel} />
     </>

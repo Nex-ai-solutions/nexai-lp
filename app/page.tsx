@@ -15,13 +15,20 @@ import { projects } from "@/lib/data/projects";
 import { industries } from "@/lib/data/industries";
 import { stats, differentiators, heroStats } from "@/lib/data/site";
 import { MouseGlow } from "@/components/ui/MouseGlow";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Nex.ai | AI Automation, Software & Robotics Labs in Kerala",
+  absoluteTitle: true,
+  description:
+    "Nex.ai Solutions builds AI automation, custom software, and school robotics and STEM labs from Malappuram, Kerala. Book a free consultation.",
+  path: "/",
+});
 
 export default function Home() {
   const featuredProjects = projects.slice(0, 3);
-  const testimonials = projects.map(p => ({
-    ...p.testimonial,
-    company: p.client
-  }));
+  // `title` already holds the client name, so no separate `company` is passed.
+  const testimonials = projects.map((p) => p.testimonial);
 
   return (
     <>
@@ -51,7 +58,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-[1200px] px-6 md:px-10 py-16 md:py-24 w-full z-10">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 animate-fade-up">
-              <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-primary shadow-sm ring-1 ring-inset ring-primary/20 animate-pulse-glow">
+              <span className="inline-flex items-center rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-primary-light shadow-sm ring-1 ring-inset ring-primary/20 animate-pulse-glow">
                 ✨ AI · Automation · Software · STEM
               </span>
               <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] animate-text-shimmer bg-gradient-to-r from-primary via-warning to-primary bg-clip-text text-transparent drop-shadow-sm">
@@ -59,13 +66,13 @@ export default function Home() {
               </h1>
               <p className="mt-6 text-lg text-gray-300 max-w-2xl leading-relaxed font-medium">
                 We design custom software, AI automation, digital experiences, 
-                and STEM programs that help businesses grow and prepare the next generation for tomorrow's technology.
+                and STEM programs that help businesses grow and prepare the next generation for tomorrow&apos;s technology.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Button href="/contact" size="lg" className="shadow-lg transition-all duration-300 hover:opacity-90">
                   Book a Free Consultation
                 </Button>
-                <Button href="/solutions" variant="ghost" size="lg" className="group text-gray-200 hover:text-white">
+                <Button href="/solutions" variant="onDarkGhost" size="lg" className="group">
                   Explore Our Solutions <ArrowRight className="inline ml-2 group-hover:translate-x-1 transition-transform" size={18} />
                 </Button>
               </div>
@@ -88,11 +95,11 @@ export default function Home() {
                 
                 <Image
                   src="/assets/images/hero-mockup.webp"
-                  alt="Nex.ai Futuristic AI & Robotics Visionary"
+                  alt="Silhouette of a person wearing a futuristic headset with a glowing red visor"
                   width={600}
                   height={600}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  preload
+                  sizes="(min-width: 1024px) 448px, (min-width: 640px) 384px, 320px"
                   className="w-full h-auto object-contain drop-shadow-2xl scale-90 lg:scale-95 relative z-10 pointer-events-none"
                   style={{
                     maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 70%, rgba(0,0,0,0) 100%)",
@@ -118,10 +125,10 @@ export default function Home() {
             <div className="glass-panel bg-white/70 p-8 md:p-10 rounded-3xl">
               <span className="text-sm font-bold tracking-widest uppercase text-primary">Who We Are</span>
               <h2 className="mt-3 text-4xl md:text-5xl font-bold tracking-tight text-dark leading-tight">
-                AI Solutions partner built for <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-warning">real-world results</span>
+                AI solutions partner built for <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-warning">real-world results</span>
               </h2>
               <p className="mt-5 text-dark/80 text-lg leading-relaxed">
-                Nex.ai Solutions LLP is a technology-driven company delivering AI, robotics, automation, software
+                Nex.ai Solutions LLP is a technology-driven company based in Malappuram, Kerala, delivering AI, robotics, automation, software
                 development, and digital transformation. We help schools, institutions, startups, and
                 businesses adopt modern technology through practical systems and customized solutions.
               </p>
@@ -135,10 +142,11 @@ export default function Home() {
             </div>
             <div className="rounded-card bg-gradient-to-br from-surface to-border border border-white/50 aspect-[4/3] flex items-center justify-center shadow-xl relative overflow-hidden">
               <Image
-                src="/assets/images/robotics-lab-setup.png"
-                alt="Nex.ai Robotics Lab Setup & Workspace"
-                width={800}
-                height={600}
+                src="/assets/images/robotics-lab-setup.webp"
+                alt="Robotics lab with workbenches, small robots, electronics kits, and a row of 3D printers"
+                width={1024}
+                height={1024}
+                sizes="(min-width: 1200px) 536px, (min-width: 1024px) 50vw, 100vw"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-dark/30 via-transparent to-transparent opacity-50 pointer-events-none"></div>
@@ -191,7 +199,7 @@ export default function Home() {
         <MouseGlow />
 
         <div className="text-center max-w-3xl mx-auto mb-16 relative z-10">
-          <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-4">Why Choose Nex.ai</span>
+          <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">Why Choose Nex.ai</span>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white drop-shadow-md">
             Delivery you can measure, <span className="animate-text-shimmer bg-gradient-to-r from-primary via-warning to-primary bg-clip-text text-transparent">not just promises</span>
           </h2>
@@ -263,7 +271,7 @@ export default function Home() {
 
         <RevealOnScroll>
           <div className="text-center max-w-2xl mx-auto mb-12 relative z-10">
-            <span className="inline-block py-1 px-3 rounded-full bg-[#ff0044]/10 text-xs font-bold tracking-widest uppercase text-[#ff0044] mb-4">Industries We Serve</span>
+            <span className="inline-block py-1 px-3 rounded-full bg-[#ff0044]/10 text-xs font-bold tracking-widest uppercase text-primary-light mb-4">Industries We Serve</span>
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
               Built for the way <span className="animate-text-shimmer bg-gradient-to-r from-primary via-warning to-primary bg-clip-text text-transparent">your industry actually works</span>
             </h2>
@@ -289,9 +297,15 @@ export default function Home() {
           </div>
         </RevealOnScroll>
         <div className="relative overflow-hidden flex w-full py-8 z-10" style={{ maskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)' }}>
-          <div className="animate-marquee gap-8 flex">
-            {[...testimonials, ...testimonials, ...testimonials].map((t, i) => (
-              <div key={`${t.name}-${i}`} className="w-[350px] md:w-[450px] shrink-0">
+          {/* The marquee animates to -50%, so it needs exactly two equal halves: spacing sits on each
+              item (not as a flex gap), and the second copy is hidden from assistive tech. */}
+          <div className="animate-marquee flex">
+            {[...testimonials, ...testimonials].map((t, i) => (
+              <div
+                key={`${t.title}-${i}`}
+                aria-hidden={i >= testimonials.length || undefined}
+                className="w-[350px] md:w-[450px] shrink-0 mr-8"
+              >
                 <TestimonialCard {...t} />
               </div>
             ))}
@@ -310,9 +324,3 @@ export default function Home() {
     </>
   );
 }
-
-export const metadata: Metadata = {
-  alternates: {
-    canonical: '/',
-  },
-};

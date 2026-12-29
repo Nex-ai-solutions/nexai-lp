@@ -1,5 +1,3 @@
-"use client";
-
 import { Button } from "../ui/Button";
 import { Section } from "../ui/Section";
 import { MouseGlow } from "../ui/MouseGlow";
@@ -57,7 +55,7 @@ export function CTASection({
             {primaryLabel}
           </Button>
           {secondaryLabel && secondaryHref && (
-            <Button href={secondaryHref} variant="ghost" className={dark ? "text-white" : ""}>
+            <Button href={secondaryHref} variant={dark ? "onDarkGhost" : "ghost"}>
               {secondaryLabel} →
             </Button>
           )}
